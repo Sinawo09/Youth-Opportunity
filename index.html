@@ -59,8 +59,8 @@
     <!-- STATS -->
     <div class="stats-bar" aria-label="Portal statistics">
       <div class="stats-inner">
-        <div class="stat-item"><strong id="stat-total">—</strong><span>Opportunities</span></div>
-        <div class="stat-item"><strong id="stat-categories">—</strong><span>Categories</span></div>
+        <div class="stat-item"><strong id="stat-total">—</strong><span>Youth Programmes</span></div>
+        <div class="stat-item"><strong id="stat-categories">—</strong><span>Programme Categories</span></div>
         <div class="stat-item"><strong>9+</strong><span>Organisations</span></div>
         <div class="stat-item"><strong>ZA</strong><span>South Africa</span></div>
       </div>
@@ -70,9 +70,23 @@
     <section class="section section-alt" aria-labelledby="categories-heading">
       <div class="section-inner">
         <div class="section-header">
-          <h2 id="categories-heading">Browse by Category</h2>
+          <h2 id="categories-heading">Browse Youth Programmes by Category</h2>
         </div>
-        <div class="categories-grid" id="categories-grid" role="list"><p class="loading-state" role="status">Loading opportunities…</p></div>
+        <div class="categories-grid" data-programme-categories role="list"><p class="loading-state" role="status">Loading programme categories…</p></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="programme-featured-heading">
+      <div class="section-inner">
+        <div class="section-header">
+          <h2 id="programme-featured-heading">Youth Programmes to Explore</h2>
+          <a href="opportunities.html#programmes" class="btn btn-outline btn-sm">Browse All Programmes</a>
+        </div>
+        <p class="programme-notice">These are programme directories, not confirmed live vacancies. Check current availability and deadlines on each official website.</p>
+        <div data-programme-directory data-programme-limit="6" data-programme-ids="1,6,20,38,50,58">
+          <p class="results-info" data-programme-results aria-live="polite">Loading programmes…</p>
+          <div class="programmes-grid" data-programme-grid aria-live="polite"></div>
+        </div>
       </div>
     </section>
 
@@ -114,6 +128,7 @@
         <h2 id="resources-cta-heading">Build Your Career Skills</h2>
         <p style="color:var(--text-muted);margin:0.75rem 0 1.5rem">Get guidance on writing your CV, preparing for interviews, creating a professional profile and more.</p>
         <a href="resources.html" class="btn btn-primary">Explore Career Resources →</a>
+        <a href="resources.html#programmes" class="btn btn-outline">Browse Youth Programmes →</a>
       </div>
     </section>
 
@@ -161,24 +176,62 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+  <script src="js/opportunity-categories.js"></script>
   <script src="js/opportunity-data.js"></script>
   <script src="js/youth-search.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/config.js"></script>
   <script src="js/api-opportunities.js"></script>
   <script>
+    function renderPartnerCards() {
+      const orgsGrid = document.getElementById('orgs-grid');
+      if (!orgsGrid) return;
+
+      const orgs = [
+        { name: 'Capaciti', logo: 'images/CAPCITI.png', desc: 'ICT learnerships & internships', url: 'https://capaciti.zohorecruit.com/jobs/Careers' },
+        { name: 'Life Choices Academy', logo: 'images/LifeChoices.png', desc: 'Digital skills & employability', url: 'https://lifechoices.co.za' },
+        { name: 'Beautiful Gate', logo: 'images/Beautifulgate.png', desc: 'Community skills training', url: 'https://beautifulgate.org.za' },
+        { name: 'Chrysalis Academy', logo: 'images/Chrisalis.png', desc: 'Youth leadership & vocational', url: 'https://chrysalisacademy.org.za/' },
+        { name: 'Harambee', logo: 'images/harambeelogo.png', desc: 'Youth employment accelerator', url: 'https://harambee.co.za' },
+        { name: 'WeThinkCode_', logo: 'images/WethinkCode.png', desc: 'Free software development', url: 'https://wethinkcode.co.za' },
+        { name: 'NSFAS', logo: 'images/NSFAS.png', desc: 'Student financial aid', url: 'https://nsfas.org.za' },
+        { name: 'Fundi', logo: 'images/Fundi.webp', desc: 'Skills development & learnerships', url: 'https://www.fundi.co.za' },
+        { name: 'CATHSSETA', logo: 'images/CATHSSETA.png', desc: 'Tourism, arts & hospitality skills', url: 'https://www.cathsseta.org.za' },
+        { name: 'Umuzi', logo: 'images/Umuzi.webp', desc: 'Digital skills & tech training', url: 'https://umuzi.org' },
+        { name: 'SA Youth Mobi', logo: 'images/SaYouthMobi.png', desc: 'Free job & opportunity matching', url: 'https://sayouth.mobi' }
+      ];
+
+      try {
+        orgsGrid.innerHTML = orgs.map(o => `
+          <a href="${o.url}" target="_blank" rel="noopener noreferrer" class="org-card" aria-label="${o.name} - opens in new tab">
+            <div class="org-logo-wrap">
+              <img src="${o.logo}" alt="${o.name} logo" class="org-logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+              <div class="org-logo-fallback" style="display:none">${o.name.charAt(0)}</div>
+            </div>
+            <h4>${o.name}</h4>
+            <p>${o.desc}</p>
+            <span class="org-visit">Visit site</span>
+          </a>`).join('');
+      } catch (error) {
+        console.error('Partner organisations could not be rendered.', error);
+        orgsGrid.textContent = 'Partner organisations could not be displayed.';
+      }
+    }
+
     document.addEventListener('DOMContentLoaded', async () => {
+      renderPartnerCards();
+
       try {
         await window.opportunitiesReady;
       } catch (error) {
         const message = error.message || 'Opportunities could not be loaded. Please try again later.';
-        for (const id of ['categories-grid', 'featured-grid', 'deadlines-list']) {
+        for (const id of ['categories-grid', 'deadlines-list']) {
           const region = document.getElementById(id);
           if (region) region.textContent = message;
         }
+        renderOpportunityLoadError(document.getElementById('featured-grid'), error);
         return;
       }
-      document.getElementById('stat-total').textContent = opportunities.length.toLocaleString();
-      document.getElementById('stat-categories').textContent = new Set(opportunities.map(item => item.category)).size.toLocaleString();
       // Category SVG icons
       const catIcons = {
         learnership: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="1.8" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>',
@@ -233,34 +286,8 @@
         }).join('') : '<p class="empty-state">No verified deadlines are coming up. Browse official sources for future notices.</p>';
       }
 
-      // Organisations
-      const orgsGrid = document.getElementById('orgs-grid');
-      const orgs = [
-        { name: 'Capaciti', logo: 'images/CAPCITI.png', desc: 'ICT learnerships & internships', url: 'https://capaciti.zohorecruit.com/jobs/Careers' },
-        { name: 'Life Choices Academy', logo: 'images/LifeChoices.png', desc: 'Digital skills & employability', url: 'https://lifechoices.co.za' },
-        { name: 'Beautiful Gate', logo: 'images/Beautifulgate.png', desc: 'Community skills training', url: 'https://beautifulgate.org.za' },
-        { name: 'Chrysalis Academy', logo: 'images/Chrisalis.png', desc: 'Youth leadership & vocational', url: 'https://chrysalisacademy.org.za/' },
-        { name: 'Harambee', logo: 'images/harambeelogo.png', desc: 'Youth employment accelerator', url: 'https://harambee.co.za' },
-        { name: 'WeThinkCode_', logo: 'images/WethinkCode.png', desc: 'Free software development', url: 'https://wethinkcode.co.za' },
-        { name: 'NSFAS', logo: 'images/NSFAS.png', desc: 'Student financial aid', url: 'https://nsfas.org.za' },
-        { name: 'Fundi', logo: 'images/Fundi.webp', desc: 'Skills development & learnerships', url: 'https://www.fundi.co.za' },
-        { name: 'CATHSSETA', logo: 'images/cathsseta.png', desc: 'Tourism, arts & hospitality skills', url: 'https://www.cathsseta.org.za' },
-        { name: 'Umuzi', logo: 'images/Umuzi.webp', desc: 'Digital skills & tech training', url: 'https://umuzi.org' },
-        { name: 'SA Youth Mobi', logo: 'images/SaYouthMobi.png', desc: 'Free job & opportunity matching', url: 'https://sayouth.mobi' }
-      ];
-      if (orgsGrid) {
-        orgsGrid.innerHTML = orgs.map(o => `
-          <a href="${o.url}" target="_blank" rel="noopener noreferrer" class="org-card" aria-label="${o.name} - opens in new tab">
-            <div class="org-logo-wrap">
-              <img src="${o.logo}" alt="${o.name} logo" class="org-logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
-              <div class="org-logo-fallback" style="display:none">${o.name.charAt(0)}</div>
-            </div>
-            <h4>${o.name}</h4>
-            <p>${o.desc}</p>
-            <span class="org-visit">Visit site</span>
-          </a>`).join('');
-      }
     });
   </script>
+  <script src="js/programmes.js"></script>
 </body>
 </html>

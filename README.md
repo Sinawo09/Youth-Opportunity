@@ -12,6 +12,10 @@ A mobile-first web portal that aggregates South African youth opportunities — 
 
 > Do not publish or commit API keys, passwords, tokens, or private environment variables.
 
+### Backend deployment
+
+GitHub Pages does not host the API. Deploy the Node API to Render and provision a MySQL database. Configure `MYSQL_URL` or `MYSQL_HOST`, `MYSQL_PORT`, `MYSQL_USER`, `MYSQL_PASSWORD`, and `MYSQL_DATABASE` as private environment values. After Render deploys, set `window.YOP_API_BASE_URL` in [js/config.js](./js/config.js) to the API's HTTPS base URL (without `/api`) and publish the frontend changes to GitHub Pages. Configure `FRONTEND_ORIGIN` to allow the deployed frontend origin. Until this is done, remote sign-in and database features remain unavailable.
+
 ---
 
 ## 📸 Screenshots
@@ -126,7 +130,7 @@ Young South Africans often search across multiple websites, social media platfor
 - Vanilla JavaScript (ES6+)
 - Live opportunity records from the authenticated backend API
 - localStorage (saved opportunities, recently viewed)
-- Optional Node.js / Express / SQLite API (`backend/`)
+- Optional Node.js / Express / MySQL API (`backend/`)
 
 Backend setup, API route permissions, and Postman testing instructions are in [backend/README.md](backend/README.md).
 
@@ -178,14 +182,14 @@ Youth_Opportunity&Skills Portal/
 
 ## ⚠️ Responsible Content
 
-- Public opportunities are served only from verified, unexpired backend records
+- Public opportunities are served only from published, unexpired backend records
 - Each public card displays its verification state and last-checked date
 - Application links open the opportunity's direct official application page
 - Scam warning displayed prominently on home page and details page
 
 ## Official Opportunity Data
 
-The current workspace uses the SQLite API in `backend/`; it has no configured Supabase URL, Supabase client, or Supabase migration. Opportunity records are added through the admin page at `admin/opportunities.html`, saved as unverified drafts, and published only after an administrator checks the specific official notice and direct application page. See [backend setup and verification workflow](backend/README.md).
+The backend uses MySQL; it has no configured Supabase URL, Supabase client, or Supabase migration. Opportunity records are added through the admin page at `admin/opportunities.html` as private drafts, submitted for verification, approved by an administrator, then published in a separate action. See [backend setup and verification workflow](backend/README.md).
 
 No automated collector is enabled. The checked official source pages do not expose a public structured feed in the available evidence; see the backend README for the pages checked and the manual verification steps. Do not put Supabase service-role credentials or other private keys in frontend code.
 - Expired opportunities policy: reviewed and removed on the first Monday of each month
@@ -196,7 +200,7 @@ No automated collector is enabled. The checked official source pages do not expo
 ## 🚧 Known Limitations
 
 - Forms do not send real emails (front-end only demonstration)
-- The static frontend remains usable without the optional backend; API-backed accounts and records require the backend and its local SQLite database to be running
+- The static frontend remains usable without the optional backend; API-backed accounts and records require the backend and its MySQL database to be available
 - No real-time opportunity updates
 - Saved opportunities and CV drafts are stored in browser localStorage only and are not synced across devices
 - Application links must be confirmed by the user before submission

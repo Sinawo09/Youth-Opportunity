@@ -54,7 +54,7 @@
           <div class="account-form-content">
             <p class="account-kicker">GET STARTED</p>
             <h2 id="register-title">Create your account</h2>
-            <p class="account-form-intro">Set up your profile to move forward with confidence.</p>
+            <p class="account-form-intro">Set up your profile and start using your account right away.</p>
             <form id="register-form" novalidate>
               <div class="row g-3">
                 <div class="col-12 account-field">
@@ -69,9 +69,10 @@
                   <label class="form-label" for="register-email">Email address</label>
                   <div class="input-group">
                     <span class="input-group-text"><span class="material-symbols-outlined" aria-hidden="true">mail</span></span>
-                    <input class="form-control" id="register-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com" aria-describedby="register-email-error" />
+                    <input class="form-control" id="register-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com" aria-describedby="register-email-error register-email-help" />
                   </div>
                   <span class="field-error" id="register-email-error" role="alert"></span>
+                  <small id="register-email-help" class="account-email-help">Support team accounts are provisioned by an administrator and cannot sign up here.</small>
                 </div>
                 <div class="col-12 col-md-6 account-field">
                   <label class="form-label" for="register-password">Password</label>
@@ -113,9 +114,10 @@
                 <label class="form-label" for="login-email">Email address</label>
                 <div class="input-group">
                   <span class="input-group-text"><span class="material-symbols-outlined" aria-hidden="true">mail</span></span>
-                  <input class="form-control" id="login-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com" aria-describedby="login-email-error" />
+                  <input class="form-control" id="login-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com" aria-describedby="login-email-error login-email-help" />
                 </div>
                 <span class="field-error" id="login-email-error" role="alert"></span>
+                <small id="login-email-help" class="account-email-help">Support team members: sign in with your assigned name@teammember.co.za address. Support accounts must be provisioned by an administrator.</small>
               </div>
               <div class="account-field">
                 <label class="form-label" for="login-password">Password</label>
@@ -141,6 +143,7 @@
   </footer>
 
   <script src="js/app.js"></script>
+  <script src="js/config.js"></script>
   <script src="js/portal-api.js"></script>
   <script src="js/account.js"></script>
 </body>

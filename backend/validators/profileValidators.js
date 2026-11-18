@@ -10,7 +10,7 @@ const updateProfileRules = [
   body('full_name').optional().trim().isLength({ min: 2, max: 100 }).withMessage('Full name must be between 2 and 100 characters.'),
   body('province').optional().trim().isLength({ min: 2, max: 80 }).withMessage('Province must be between 2 and 80 characters.'),
   body('email').not().exists().withMessage('Email cannot be changed here.'),
-  body('role').not().exists().withMessage('Only administrators can change a role.'),
+  body('role').not().exists().withMessage('Role cannot be changed through profile updates.'),
   body('id').not().exists().withMessage('Profile ID is assigned by the server.')
 ];
 

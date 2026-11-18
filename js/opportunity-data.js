@@ -1,15 +1,5 @@
 var opportunities = [];
-var categories = [
-  { value: 'job', label: 'Jobs', icon: 'job' },
-  { value: 'internship', label: 'Internships', icon: 'internship' },
-  { value: 'learnership', label: 'Learnerships', icon: 'learnership' },
-  { value: 'apprenticeship', label: 'Apprenticeships', icon: 'learnership' },
-  { value: 'bursary', label: 'Bursaries', icon: 'bursary' },
-  { value: 'course', label: 'Courses', icon: 'course' },
-  { value: 'free-course', label: 'Free Courses', icon: 'course' },
-  { value: 'skills-programme', label: 'Skills Programmes', icon: 'skills' },
-  { value: 'career-event', label: 'Career Events', icon: 'event' }
-];
+var categories = window.YOPOpportunityCategories.categories;
 var locations = [];
 var opportunityDataTotal = 0;
 window.opportunityDataStatus = 'loading';
@@ -40,9 +30,13 @@ function mapOpportunityRecord(record) {
     organisation: record.organisation || '',
     sourceUrl: record.source_url || null,
     category: record.category || '',
+    categoryLabel: window.YOPOpportunityCategories.label(record.category),
+    listingType: record.listing_type || '',
+    listingTypeLabel: window.YOPOpportunityCategories.listingTypeLabel(record.listing_type),
     location: record.location || record.province || '',
     province: record.province || record.location || '',
     closingDate: record.closing_date || '',
+    deadlineStatus: record.deadline_status || 'requires_verification',
     experienceLevel: record.experience_level || '',
     description: record.description || '',
     fullDescription: record.full_description || record.description || '',
@@ -61,9 +55,12 @@ function mapOpportunityRecord(record) {
     tags: listValue(record.tags),
     verified: record.verification_status === 'verified',
     expired: Boolean(record.expired),
-    verificationStatus: record.verification_status || 'unverified'
+    verificationStatus: record.verification_status || 'draft',
+    publicationStatus: record.publication_status || 'private'
   };
 }
+
+window.mapOpportunityRecord = mapOpportunityRecord;
 
 function setOpportunityRows(records, total = records.length) {
   opportunities = records.map(mapOpportunityRecord);
@@ -71,17 +68,6 @@ function setOpportunityRows(records, total = records.length) {
   opportunityDataTotal = total;
   window.opportunityDataTotal = total;
 
-  const knownCategories = new Set(categories.map((category) => category.value));
-  for (const opportunity of opportunities) {
-    if (opportunity.category && !knownCategories.has(opportunity.category)) {
-      knownCategories.add(opportunity.category);
-      categories.push({
-        value: opportunity.category,
-        label: opportunity.category.replace(/[-_]/g, ' ').replace(/\b\w/g, (letter) => letter.toUpperCase()),
-        icon: 'course'
-      });
-    }
-  }
   locations = [...new Set(opportunities.map((opportunity) => opportunity.province).filter(Boolean))].sort();
   window.opportunityDataStatus = 'ready';
   window.opportunityDataError = '';

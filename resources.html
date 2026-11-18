@@ -181,7 +181,8 @@
   <!-- STICKY TABS -->
   <nav class="res-tabs" aria-label="Jump to section">
     <div class="res-tabs-inner">
-      <a href="#cv" class="res-tab active">
+      <a href="#programmes" class="res-tab active">Youth Programmes</a>
+      <a href="#cv" class="res-tab">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
         CV Writing
       </a>
@@ -213,6 +214,34 @@
   </nav>
 
   <main id="main">
+
+    <section class="res-section" id="programmes">
+      <div class="res-section-inner" data-programme-directory>
+        <div class="res-heading">
+          <div class="res-heading-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div>
+            <h2>Programmes for South African Youth</h2>
+            <p>Explore employment networks, learnerships, internships, funding, business support and skills programmes.</p>
+          </div>
+        </div>
+        <p class="programme-notice">These are programme and organisation links, not confirmed live vacancies. Check eligibility, application dates and current availability on the official website.</p>
+        <form class="programmes-filters" id="programmes-filter-form" data-programme-form role="search" aria-label="Search youth programmes">
+          <div class="filter-group">
+            <label for="programmes-search">Search programmes</label>
+            <input id="programmes-search" data-programme-search type="search" placeholder="Name, field or eligibility" autocomplete="off" />
+          </div>
+          <div class="filter-group">
+            <label for="programmes-category">Programme type</label>
+            <select id="programmes-category" data-programme-category><option value="">All programme types</option></select>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="programmes-clear" data-programme-clear>Clear</button>
+        </form>
+        <p class="results-info" id="programmes-results" data-programme-results aria-live="polite">Loading programmes…</p>
+        <div class="programmes-grid" id="programmes-grid" data-programme-grid aria-live="polite"></div>
+      </div>
+    </section>
 
     <!-- ══ CV WRITING ══ -->
     <section class="res-section" id="cv">
@@ -599,14 +628,15 @@
   <script>
     // Highlight active tab on scroll
     const tabs = document.querySelectorAll('.res-tab');
-    const sections = ['cv','cover','interview','profile','documents','scams','links'].map(id => document.getElementById(id));
+    const sections = ['programmes','cv','cover','interview','profile','documents','scams','links'].map(id => document.getElementById(id));
     window.addEventListener('scroll', () => {
-      let current = 'cv';
+      let current = 'programmes';
       sections.forEach(s => { if (s && window.scrollY >= s.offsetTop - 160) current = s.id; });
       tabs.forEach(t => {
         t.classList.toggle('active', t.getAttribute('href') === '#' + current);
       });
     }, { passive: true });
   </script>
+  <script src="js/programmes.js"></script>
 </body>
 </html>

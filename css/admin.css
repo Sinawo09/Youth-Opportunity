@@ -99,42 +99,93 @@
 .admin-activity-item strong { color: #2c4058; font-size: 0.8rem; font-weight: 650; }
 .admin-activity-item small { margin-top: 0.18rem; color: #8a97a6; font-size: 0.69rem; }
 .admin-empty { padding: 1.15rem 0.4rem; color: #8491a0; font-size: 0.83rem; }
-.admin-requests-table { min-width: 760px; }
+.admin-requests-table { min-width: 960px; }
 .admin-request-copy { max-width: 320px; }
 .admin-request-copy strong, .admin-request-copy small { display: block; }
 .admin-request-copy strong { color: #2c4058; font-size: 0.78rem; }
 .admin-request-copy small { display: -webkit-box; overflow: hidden; margin-top: 0.18rem; color: #8491a0; font-size: 0.69rem; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .admin-request-review { display: flex; align-items: center; gap: 0.4rem; min-width: 205px; }
+.admin-request-assignment { display: grid; grid-template-columns: minmax(110px, 1fr) auto; gap: 0.35rem; min-width: 195px; }
+.admin-request-assignment .form-select { min-width: 0; font-size: 0.72rem; }
+.admin-request-assignment + small, .admin-request-assignment ~ small { display: block; margin-top: 0.25rem; color: #8491a0; font-size: 0.65rem; }
 .admin-request-review .form-select { min-width: 125px; font-size: 0.72rem; text-transform: capitalize; }
 .admin-request-save { color: #fff; background: var(--admin-blue); border-color: var(--admin-blue); font-size: 0.72rem; }
 .admin-request-save:hover { color: #fff; background: var(--admin-blue-dark); border-color: var(--admin-blue-dark); }
 .admin-opportunity-editor, .admin-opportunity-records { margin-bottom: 1rem; }
+.admin-opportunity-metrics { margin-bottom: 1.15rem; }
+.admin-opportunity-metrics .admin-metric { min-height: 118px; }
+.admin-opportunity-metrics .admin-metric.is-review { border-top-color: #b87927; }
+.admin-opportunity-metrics .admin-metric.is-verified { border-top-color: #397a53; }
+.admin-opportunity-metrics .admin-metric.is-published { border-top-color: #326e91; }
 .admin-opportunity-note { max-width: 850px; margin: -0.25rem 0 1rem; color: #68798d; font-size: 0.8rem; }
+.admin-form-section + .admin-form-section { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid #e8edf2; }
+.admin-form-section h3 { margin: 0 0 0.75rem; color: #344a63; font-size: 0.82rem; font-weight: 750; }
 .admin-opportunity-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.85rem; }
 .admin-field { display: grid; gap: 0.3rem; min-width: 0; }
 .admin-field-wide { grid-column: 1 / -1; }
 .admin-field label { color: #52657b; font-size: 0.72rem; font-weight: 700; }
 .admin-field label span { color: #8491a0; font-weight: 400; }
 .admin-field input, .admin-field select, .admin-field textarea { width: 100%; min-height: 40px; padding: 0.5rem 0.6rem; color: #28394e; background: #fff; border: 1px solid #cfd9e4; border-radius: 4px; font-size: 0.79rem; }
+.admin-field .admin-inline-confirmation { display: flex; align-items: flex-start; gap: 0.45rem; color: #52657b; font-size: 0.7rem; font-weight: 500; }
+.admin-field .admin-inline-confirmation input { width: 1rem; min-width: 1rem; min-height: 1rem; margin-top: 0.1rem; padding: 0; }
 .admin-field textarea { min-height: 76px; resize: vertical; }
 .admin-opportunity-form-actions { display: flex; align-items: center; gap: 0.65rem; margin-top: 1rem; }
 .admin-opportunity-form-actions .admin-primary-action { min-height: 38px; }
 .admin-opportunity-form-actions #opportunity-form-status { color: #47704f; font-size: 0.75rem; }
 .admin-opportunity-form-actions #opportunity-form-status.is-error { color: #a33333; }
 .admin-record-count { color: #76869a; font-size: 0.75rem; }
-.admin-opportunity-table { min-width: 940px; }
+.admin-opportunity-tabs { display: flex; gap: 0.2rem; margin: 0 -0.15rem 1rem; overflow-x: auto; border-bottom: 1px solid #dfe6ee; }
+.admin-opportunity-tabs button { display: inline-flex; align-items: center; gap: 0.45rem; flex: 0 0 auto; min-height: 42px; padding: 0.45rem 0.7rem; color: #66788d; background: transparent; border: 0; border-bottom: 2px solid transparent; font-size: 0.75rem; font-weight: 650; }
+.admin-opportunity-tabs button[aria-selected="true"] { color: var(--admin-blue-dark); border-bottom-color: var(--admin-blue); }
+.admin-opportunity-tabs button span { min-width: 1.35rem; padding: 0.08rem 0.28rem; color: #66788d; background: #edf2f6; border-radius: 999px; font-size: 0.66rem; text-align: center; }
+.admin-opportunity-filters { display: grid; grid-template-columns: minmax(200px, 1.5fr) repeat(5, minmax(120px, 1fr)); gap: 0.55rem; margin-bottom: 0.85rem; }
+.admin-opportunity-filters label { display: grid; gap: 0.25rem; color: #67798d; font-size: 0.66rem; font-weight: 700; }
+.admin-opportunity-filters input, .admin-opportunity-filters select { width: 100%; min-width: 0; min-height: 38px; padding: 0.35rem 0.5rem; color: #2e435a; background: #fff; border: 1px solid #d1dbe5; border-radius: 4px; font-size: 0.72rem; }
+.admin-opportunity-table { min-width: 1040px; }
 .admin-opportunity-copy { max-width: 300px; }
 .admin-opportunity-copy strong, .admin-opportunity-copy small, .admin-opportunity-status, .admin-opportunity-table td > small { display: block; }
 .admin-opportunity-copy strong { color: #2c4058; font-size: 0.78rem; }
 .admin-opportunity-copy small, .admin-opportunity-table td > small { margin-top: 0.2rem; color: #8491a0; font-size: 0.68rem; }
 .admin-opportunity-copy small:last-child { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .admin-opportunity-links { min-width: 90px; }
-.admin-opportunity-links a { display: inline-block; margin: 0 0.45rem 0.25rem 0; color: var(--admin-blue); font-size: 0.72rem; font-weight: 650; }
+.admin-opportunity-links a, .admin-opportunity-links span { display: block; margin: 0 0 0.3rem; font-size: 0.72rem; font-weight: 650; }
+.admin-opportunity-links a { color: var(--admin-blue); }
+.admin-opportunity-links small { display: block; max-width: 290px; overflow-wrap: anywhere; color: #748398; font-size: 0.65rem; }
+.admin-opportunity-links .is-missing { color: #9a5c1e; }
 .admin-opportunity-status { color: #94671e; font-size: 0.74rem; text-transform: capitalize; }
-.admin-opportunity-status.is-verified { color: #317044; }
-.admin-opportunity-status.is-expired, .admin-opportunity-status.is-removed { color: #8b5252; }
+.admin-opportunity-status.is-verified, .admin-opportunity-status.is-published { color: #317044; }
+.admin-opportunity-status.is-draft { color: #68798d; }
+.admin-opportunity-status.is-pending-verification { color: #94671e; }
+.admin-opportunity-status.is-expired, .admin-opportunity-status.is-rejected, .admin-opportunity-status.is-archived { color: #8b5252; }
+.admin-opportunity-warning-indicator { display: inline-flex; align-items: center; gap: 0.25rem; width: fit-content; margin-top: 0.25rem; padding: 0.12rem 0.35rem; color: #8b4f1d; background: #fff3e3; border-radius: 3px; font-size: 0.63rem; font-weight: 700; }
+.admin-opportunity-warning-list { margin: 0.35rem 0 0; padding-left: 1rem; color: #9a4f23; font-size: 0.66rem; }
+.admin-opportunity-warning-list li + li { margin-top: 0.1rem; }
+.admin-listing-type { display: block; color: #334c64; font-size: 0.72rem; font-weight: 650; }
 .admin-opportunity-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; min-width: 260px; }
 .admin-opportunity-actions .btn { font-size: 0.69rem; }
+.admin-opportunity-actions { min-width: 220px; }
+.admin-opportunity-pagination { display: flex; align-items: center; justify-content: flex-end; gap: 0.45rem; padding-top: 0.9rem; color: #718196; font-size: 0.72rem; }
+.admin-opportunity-pagination .btn { min-width: 36px; }
+.admin-review-dialog { width: min(760px, calc(100vw - 1.2rem)); max-width: 760px; max-height: min(90vh, 900px); padding: 1.25rem; color: var(--text); background: #fff; border: 1px solid #d9e2eb; border-radius: 6px; box-shadow: 0 18px 60px rgba(20, 42, 68, 0.28); overflow: auto; }
+.admin-review-dialog::backdrop { background: rgba(15, 32, 50, 0.52); }
+.admin-review-dialog-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+.admin-review-dialog-header h2 { margin: 0; color: #263b53; font-size: 1.25rem; }
+.admin-review-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; margin-bottom: 1rem; }
+.admin-review-detail { min-width: 0; padding: 0.65rem; background: #f7f9fb; border: 1px solid #e4eaf0; border-radius: 4px; }
+.admin-review-detail.is-wide { grid-column: 1 / -1; }
+.admin-review-detail strong, .admin-review-detail span, .admin-review-detail a { display: block; overflow-wrap: anywhere; }
+.admin-review-detail strong { margin-bottom: 0.2rem; color: #76869a; font-size: 0.64rem; text-transform: uppercase; }
+.admin-review-detail span, .admin-review-detail a { color: #31475f; font-size: 0.76rem; }
+.admin-review-checklist { display: grid; gap: 0.45rem; margin: 0; padding: 0.8rem; border: 1px solid #dfe6ed; border-radius: 4px; }
+.admin-review-checklist legend { float: none; width: auto; margin: 0; padding: 0 0.25rem; color: #344b63; font-size: 0.8rem; font-weight: 750; }
+.admin-review-checklist label { display: flex; align-items: flex-start; gap: 0.55rem; color: #3e5268; font-size: 0.76rem; }
+.admin-review-date-row { display: grid !important; grid-template-columns: minmax(160px, 1fr) minmax(190px, 1.15fr); align-items: center !important; }
+.admin-review-date-row select { min-height: 36px; padding: 0.3rem 0.45rem; border: 1px solid #d1dbe5; border-radius: 4px; font-size: 0.72rem; }
+.admin-review-checklist input { flex: 0 0 auto; margin-top: 0.18rem; }
+.admin-review-notes { display: grid; gap: 0.35rem; margin-top: 0.9rem; color: #566a80; font-size: 0.72rem; font-weight: 700; }
+.admin-review-notes textarea { min-height: 78px; padding: 0.55rem; border: 1px solid #d1dbe5; border-radius: 4px; font-size: 0.76rem; }
+.admin-review-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem; margin-top: 0.9rem; }
+.admin-review-status { margin-top: 0.6rem; color: #a33333; font-size: 0.74rem; }
 .admin-verify-control { display: grid; gap: 0.25rem; max-width: 190px; }
 .admin-verify-control label { display: flex; align-items: flex-start; gap: 0.25rem; color: #68798d; font-size: 0.63rem; line-height: 1.25; }
 .admin-verify-control input { margin-top: 0.1rem; }
@@ -148,6 +199,7 @@
 @media (max-width: 1050px) {
   .admin-layout { grid-template-columns: 215px minmax(0, 1fr); }
   .admin-topbar { padding: 0 1rem; }
+  .admin-opportunity-filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 767px) {
   .admin-topbar { flex-wrap: wrap; gap: 0.65rem; min-height: 62px; padding: 0.6rem 0.75rem; }
@@ -165,6 +217,21 @@
   .admin-main { padding: 1.2rem 0.8rem 2rem; }
   .admin-heading-row { align-items: flex-start; flex-direction: column; margin-bottom: 1.1rem; }
   .admin-opportunity-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .admin-opportunity-metrics .admin-metric { min-height: 108px; }
+  .admin-review-dialog { padding: 0.9rem; }
+  .admin-opportunity-table { min-width: 0; }
+  .admin-opportunity-table thead { display: none; }
+  .admin-opportunity-table, .admin-opportunity-table tbody { display: block; width: 100%; }
+  .admin-opportunity-table tbody { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; }
+  .admin-opportunity-table tbody tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; border: 1px solid #e0e7ee; border-radius: 5px; }
+  .admin-opportunity-table tbody tr td { display: grid; gap: 0.25rem; min-width: 0; padding: 0.55rem; border-bottom: 1px solid #edf1f5; font-size: 0.7rem; overflow-wrap: anywhere; }
+  .admin-opportunity-table tbody tr td::before { content: attr(data-label); color: #7a8a9d; font-size: 0.61rem; font-weight: 750; text-transform: uppercase; }
+  .admin-opportunity-table tbody tr td:first-child, .admin-opportunity-table tbody tr td:last-child { grid-column: 1 / -1; }
+  .admin-opportunity-table tbody tr td:last-child { border-bottom: 0; }
+  .admin-opportunity-actions { min-width: 0; }
+  .admin-opportunity-actions .btn { flex: 1 1 auto; }
+  .admin-review-details { grid-template-columns: 1fr; }
+  .admin-review-detail.is-wide { grid-column: auto; }
 }
 @media (max-width: 480px) {
   .admin-top-actions { gap: 0.25rem; }
@@ -178,4 +245,10 @@
   .admin-opportunity-fields { grid-template-columns: 1fr; }
   .admin-field-wide { grid-column: auto; }
   .admin-opportunity-form-actions { align-items: stretch; flex-direction: column; }
+  .admin-opportunity-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .admin-opportunity-filters .admin-filter-search { grid-column: 1 / -1; }
+}
+@media (max-width: 380px) {
+  .admin-opportunity-table tbody { grid-template-columns: 1fr; }
+  .admin-review-date-row { grid-template-columns: 1fr; }
 }

@@ -10,11 +10,11 @@ function savedOpportunityRow(row) {
 }
 
 async function listSavedOpportunities(req, res) {
-  const rows = db.prepare(`
+  const rows = await db.prepare(`
     SELECT saved_opportunities.opportunity_id, saved_opportunities.created_at AS saved_at, opportunities.*
     FROM saved_opportunities
     JOIN opportunities ON opportunities.id = saved_opportunities.opportunity_id
-    WHERE saved_opportunities.user_id = ? AND opportunities.verification_status != 'removed'
+    WHERE saved_opportunities.user_id = ? AND opportunities.publication_status != 'archived'
     ORDER BY saved_opportunities.created_at DESC
   `).all(req.user.id);
   const saved_opportunities = rows.map((row) => ({
@@ -26,18 +26,20 @@ async function listSavedOpportunities(req, res) {
 }
 
 async function saveOpportunity(req, res) {
-  const opportunity = db.prepare(`
-    SELECT * FROM opportunities WHERE id = ? AND is_published = 1
-      AND verification_status = 'verified' AND date(application_deadline) >= date('now')
-  `).get(req.body.opportunity_id);
+  const opportunity = await db.prepare(`
+    SELECT * FROM opportunities WHERE id = ? AND publication_status = 'published'
+      AND verification_status = 'verified'
+      AND (deadline_status = 'no_fixed_date'
+        OR (deadline_status = 'confirmed' AND DATE(application_deadline) >= DATE(?)))
+      `).get(req.body.opportunity_id, now().slice(0, 10));
   if (!opportunity) {
     return res.status(404).json({ success: false, error: { code: 'NOT_FOUND', message: 'Published opportunity was not found.' } });
   }
   try {
-    db.prepare('INSERT INTO saved_opportunities (user_id, opportunity_id, created_at) VALUES (?, ?, ?)')
+    await db.prepare('INSERT INTO saved_opportunities (user_id, opportunity_id, created_at) VALUES (?, ?, ?)')
       .run(req.user.id, opportunity.id, now());
   } catch (error) {
-    if (error.code === 'SQLITE_CONSTRAINT_PRIMARYKEY' || error.code === 'SQLITE_CONSTRAINT_UNIQUE') {
+    if (error.code === 'SQLITE_CONSTRAINT_PRIMARYKEY' || error.code === 'SQLITE_CONSTRAINT_UNIQUE' || error.code === 'ER_DUP_ENTRY') {
       return res.status(409).json({ success: false, error: { code: 'ALREADY_SAVED', message: 'This opportunity is already saved.' } });
     }
     throw error;
@@ -46,7 +48,7 @@ async function saveOpportunity(req, res) {
 }
 
 async function unsaveOpportunity(req, res) {
-  const result = db.prepare('DELETE FROM saved_opportunities WHERE user_id = ? AND opportunity_id = ?').run(req.user.id, req.params.id);
+  const result = await db.prepare('DELETE FROM saved_opportunities WHERE user_id = ? AND opportunity_id = ?').run(req.user.id, req.params.id);
   if (!result.changes) {
     return res.status(404).json({ success: false, error: { code: 'NOT_FOUND', message: 'Saved opportunity was not found.' } });
   }

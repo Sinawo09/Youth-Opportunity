@@ -109,6 +109,12 @@ function renderApplications() {
   });
 }
 
+function requestStatusDisplay(status) {
+  if (status === 'approved') return 'resolved';
+  if (status === 'in_review') return 'in progress';
+  return formatStatus(status);
+}
+
 function renderRequests() {
   const container = document.getElementById('dashboard-requests');
   const overview = document.getElementById('overview-requests');
@@ -121,7 +127,57 @@ function renderRequests() {
   container.replaceChildren();
   overview.replaceChildren();
   dashboardState.requests.forEach((request, index) => {
-    const row = makeListItem(request.title, `${request.category} · Created ${formatDashboardDate(request.created_at?.slice(0, 10))}`, request.status);
+    const row = makeListItem(request.title, `${request.category} · Created ${formatDashboardDate(request.created_at?.slice(0, 10))}`, requestStatusDisplay(request.status));
+    if (request.resolution) {
+      const resolution = makeElement('p', 'dashboard-request-resolution');
+      resolution.appendChild(makeElement('strong', '', 'Resolution: '));
+      resolution.appendChild(document.createTextNode(request.resolution));
+      row.appendChild(resolution);
+    }
+    if (request.public_updates?.length) {
+      const updates = makeElement('div', 'dashboard-request-public-updates');
+      updates.appendChild(makeElement('strong', '', 'Support team updates'));
+      for (const update of request.public_updates) {
+        const note = makeElement('p');
+        note.appendChild(document.createTextNode(update.content));
+        const date = update.created_at ? new Date(update.created_at).toLocaleString('en-ZA') : '';
+        note.appendChild(makeElement('small', '', `${update.author || 'Support team'}${date ? ` · ${date}` : ''}`));
+        updates.appendChild(note);
+      }
+      row.appendChild(updates);
+    }
+    if (!['approved', 'rejected'].includes(request.status)) {
+      const replyForm = makeElement('form', 'dashboard-request-reply');
+      const replyLabel = makeElement('label', '', 'Reply to the support team');
+      const reply = makeElement('textarea', 'form-control');
+      reply.required = true;
+      reply.minLength = 1;
+      reply.maxLength = 4000;
+      reply.rows = 3;
+      reply.placeholder = 'Add information or answer a follow-up question…';
+      const send = makeElement('button', 'btn btn-outline btn-sm', 'Send reply');
+      send.type = 'submit';
+      replyForm.append(replyLabel, reply, send);
+      replyForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (!reply.value.trim()) return;
+        send.disabled = true;
+        try {
+          await PortalApi.request(`/requests/${encodeURIComponent(request.id)}/updates`, {
+            method: 'POST',
+            body: JSON.stringify({ visibility: 'public', content: reply.value.trim() })
+          });
+          const refreshed = await PortalApi.request('/requests/mine');
+          dashboardState.requests = refreshed.requests;
+          renderRequests();
+          dashboardMessage('Your reply was sent to the support team.');
+        } catch (error) {
+          dashboardMessage(error.message || 'Could not send your reply.', true);
+          send.disabled = false;
+        }
+      });
+      row.appendChild(replyForm);
+    }
     const remove = makeElement('button', 'btn btn-outline btn-sm', 'Delete');
     remove.type = 'button';
     remove.setAttribute('aria-label', `Delete request: ${request.title}`);
@@ -421,6 +477,10 @@ async function initializeDashboard() {
     const profileResult = await PortalApi.request('/auth/me');
     if (profileResult.user.role === 'admin') {
       window.location.replace('admin/dashboard.html');
+      return;
+    }
+    if (profileResult.user.role === 'staff') {
+      window.location.replace('staff/dashboard.html');
       return;
     }
     dashboardState.user = profileResult.user;

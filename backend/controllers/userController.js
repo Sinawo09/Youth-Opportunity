@@ -12,16 +12,15 @@ function publicUser(user) {
 }
 
 async function listUsers(req, res) {
-  const users = db.prepare('SELECT id, full_name, email, province, role, created_at FROM profiles ORDER BY created_at DESC').all();
+  const users = await db.prepare('SELECT id, full_name, email, province, role, created_at FROM profiles ORDER BY created_at DESC').all();
   return res.json({ success: true, data: { users } });
 }
 
-async function updateRole(req, res) {
-  const result = db.prepare('UPDATE profiles SET role = ? WHERE id = ?').run(req.body.role, req.params.id);
-  if (!result.changes) {
-    return res.status(404).json({ success: false, error: { code: 'NOT_FOUND', message: 'User was not found.' } });
-  }
-  return res.json({ success: true, data: { message: 'User role updated.' } });
+function forbidRoleChange(req, res) {
+  return res.status(403).json({
+    success: false,
+    error: { code: 'ROLE_CHANGES_FORBIDDEN', message: 'Account roles can only be assigned by a trusted system operator.' }
+  });
 }
 
-module.exports = { listUsers, publicUser, updateRole };
+module.exports = { forbidRoleChange, listUsers, publicUser };

@@ -1,5 +1,10 @@
 // ===== SAVED OPPORTUNITIES PAGE =====
 function getSavedOpportunities() {
+  if (window.PortalApi?.getSession()?.access_token) {
+    return window.savedOpportunityRecords
+      .map(entry => window.mapOpportunityRecord(entry.opportunity))
+      .filter(Boolean);
+  }
   const savedIds = getSavedIds();
   return opportunities.filter(opportunity => savedIds.includes(opportunity.id));
 }
@@ -28,16 +33,14 @@ function renderSavedOpportunities() {
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
+  window.savedOpportunitiesReady = window.loadSavedOpportunities();
   try {
     await window.opportunitiesReady;
+    await window.savedOpportunitiesReady;
   } catch (error) {
-    document.getElementById('saved-content').textContent = error.message || 'Opportunities could not be loaded.';
+    renderOpportunityLoadError(document.getElementById('saved-content'), error);
     return;
   }
   renderSavedOpportunities();
-  document.addEventListener('click', event => {
-    if (event.target.closest('.save-btn[data-id]')) {
-      window.setTimeout(renderSavedOpportunities, 0);
-    }
-  });
+  document.addEventListener('saved-opportunities:changed', renderSavedOpportunities);
 });

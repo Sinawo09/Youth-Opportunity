@@ -1,3 +1,5 @@
+let adminSupportStaff = [];
+
 function adminDate(value) {
   if (!value) return '—';
   const date = new Date(value);
@@ -47,7 +49,7 @@ function renderRecentUsers(users) {
     const role = document.createElement('td');
     const badge = document.createElement('span');
     badge.className = `admin-role-badge${user.role === 'admin' ? ' is-admin' : ''}`;
-    badge.textContent = user.role === 'admin' ? 'Admin' : 'Youth';
+    badge.textContent = user.role === 'admin' ? 'Admin' : user.role === 'staff' ? 'Staff' : 'Youth';
     role.appendChild(badge);
     const joined = document.createElement('td');
     joined.textContent = adminDate(user.created_at);
@@ -91,7 +93,7 @@ function renderRequests(requests) {
   if (!requests.length) {
     const row = document.createElement('tr');
     const cell = document.createElement('td');
-    cell.colSpan = 5;
+    cell.colSpan = 6;
     cell.className = 'text-center admin-empty';
     cell.textContent = 'No service requests have been submitted.';
     row.appendChild(cell);
@@ -122,16 +124,54 @@ function renderRequests(requests) {
     const submitted = document.createElement('td');
     submitted.textContent = adminDate(request.created_at);
 
+    const assignmentCell = document.createElement('td');
+    const assignmentControls = document.createElement('div');
+    assignmentControls.className = 'admin-request-assignment';
+    const assignee = document.createElement('select');
+    assignee.className = 'form-select form-select-sm';
+    assignee.setAttribute('aria-label', `Assign ${request.title} to a team member`);
+    assignee.add(new Option('Unassigned', ''));
+    adminSupportStaff.forEach((member) => assignee.add(new Option(member.full_name, member.id)));
+    assignee.value = request.assigned_to || '';
+    const assign = document.createElement('button');
+    assign.type = 'button';
+    assign.className = 'btn btn-sm admin-request-save';
+    assign.textContent = 'Save';
+    const assignedDate = document.createElement('small');
+    assignedDate.textContent = request.assignee_name ? `Assigned ${adminDate(request.assigned_at)}` : '';
+    assign.addEventListener('click', async () => {
+      assign.disabled = true;
+      try {
+        const result = await PortalApi.request(`/requests/${encodeURIComponent(request.id)}/assignment`, {
+          method: 'PATCH',
+          body: JSON.stringify({ assigned_to: assignee.value || null })
+        });
+        request.assigned_to = result.request.assigned_to;
+        request.assignee_name = adminSupportStaff.find((member) => member.id === request.assigned_to)?.full_name || '';
+        request.assigned_at = request.assigned_to ? new Date().toISOString() : null;
+        assignedDate.textContent = request.assignee_name ? `Assigned ${adminDate(request.assigned_at)}` : '';
+        assign.textContent = 'Saved';
+      } catch (error) {
+        assign.textContent = error.message || 'Retry';
+      } finally {
+        assign.disabled = false;
+      }
+    });
+    assignmentControls.append(assignee, assign);
+    assignmentCell.appendChild(assignmentControls);
+    assignmentCell.appendChild(assignedDate);
+
     const reviewCell = document.createElement('td');
     const reviewControls = document.createElement('div');
     reviewControls.className = 'admin-request-review';
     const status = document.createElement('select');
     status.className = 'form-select form-select-sm';
     status.setAttribute('aria-label', `Review status for ${request.title}`);
+    const statusLabels = { pending: 'Pending', in_review: 'In progress', approved: 'Resolved', rejected: 'Closed' };
     ['pending', 'in_review', 'approved', 'rejected'].forEach((value) => {
       const option = document.createElement('option');
       option.value = value;
-      option.textContent = value.replaceAll('_', ' ');
+      option.textContent = statusLabels[value];
       option.selected = value === request.status;
       status.appendChild(option);
     });
@@ -156,7 +196,7 @@ function renderRequests(requests) {
     });
     reviewControls.append(status, save);
     reviewCell.appendChild(reviewControls);
-    row.append(requestCell, userCell, category, submitted, reviewCell);
+    row.append(requestCell, userCell, category, submitted, assignmentCell, reviewCell);
     body.appendChild(row);
   });
 }
@@ -171,13 +211,17 @@ async function initializeAdminDashboard() {
   try {
     const profile = await PortalApi.request('/auth/me');
     if (profile.user.role !== 'admin') {
-      window.location.replace('../dashboard.html');
+      window.location.replace(profile.user.role === 'staff' ? '../staff/dashboard.html' : '../dashboard.html');
       return;
     }
     document.getElementById('admin-name').textContent = profile.user.full_name || 'Administrator';
     document.getElementById('admin-email').textContent = profile.user.email;
 
-    const result = await PortalApi.request('/admin/overview');
+    const [result, staffDirectory] = await Promise.all([
+      PortalApi.request('/admin/overview'),
+      PortalApi.request('/requests/staff')
+    ]);
+    adminSupportStaff = staffDirectory.staff;
     const { totals, recent_users, recent_requests, recent_activity } = result;
     document.getElementById('metric-youth').textContent = totals.youth.toLocaleString();
     document.getElementById('metric-published').textContent = totals.published_opportunities.toLocaleString();

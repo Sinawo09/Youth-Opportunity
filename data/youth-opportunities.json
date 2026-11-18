@@ -1,0 +1,705 @@
+{
+  "south_africa_youth_opportunities": [
+    {
+      "id": 1,
+      "name": "SA Youth",
+      "category": "National Platforms & Job Networks",
+      "target_audience": "Unemployed Youth (18-34)",
+      "qualification_required": "Matric / None specified",
+      "application_channel": "Online portal or USSD (*134*7292#)",
+      "official_url": "https://sayouth.mobi",
+      "description": "Zero-rated platform connecting unemployed youth to local jobs, learnerships, and training opportunities."
+    },
+    {
+      "id": 2,
+      "name": "YES4Youth (Youth Employment Service)",
+      "category": "National Platforms & Job Networks",
+      "target_audience": "Unemployed Youth (18-35)",
+      "qualification_required": "Matric / Tertiary qualification",
+      "application_channel": "Online portal",
+      "official_url": "https://yes4youth.co.za",
+      "description": "Connects young South Africans to 12-month paid work experience programmes with leading corporate partners."
+    },
+    {
+      "id": 3,
+      "name": "Harambee Youth Employment Accelerator",
+      "category": "National Platforms & Job Networks",
+      "target_audience": "Unemployed Youth (18-34)",
+      "qualification_required": "Matric",
+      "application_channel": "Online portal or Toll-free call (0800 50 50 50)",
+      "official_url": "https://harambee.co.za",
+      "description": "Offers job readiness training, assessment, and placement into entry-level work across various sectors."
+    },
+    {
+      "id": 4,
+      "name": "NYDA Youth Portal",
+      "category": "National Platforms & Job Networks",
+      "target_audience": "Youth Entrepreneurs & Job Seekers (18-35)",
+      "qualification_required": "Varies by programme",
+      "application_channel": "Online portal",
+      "official_url": "https://erp.nyda.gov.za",
+      "description": "Central government database for youth grants, business support, mentorship, and skills development programmes."
+    },
+    {
+      "id": 5,
+      "name": "DPSA Z83 Public Sector Job Portal",
+      "category": "National Platforms & Job Networks",
+      "target_audience": "Graduates & Job Seekers",
+      "qualification_required": "Matric / Diploma / Degree",
+      "application_channel": "Online or Physical Z83 submission",
+      "official_url": "https://www.dpsa.gov.za",
+      "description": "Official access portal for all public sector entry-level positions, internships, and graduate placements across government departments."
+    },
+    {
+      "id": 6,
+      "name": "Sasol Learnership Programme",
+      "category": "Learnerships & Apprenticeships",
+      "target_audience": "Matriculants (Maths/Science)",
+      "qualification_required": "Matric with Maths & Physical Science",
+      "application_channel": "Online portal",
+      "official_url": "https://www.sasol.com/careers",
+      "description": "Mechanical, Electrical, and Chemical Plant Operator learnerships and artisan apprenticeships in Sasolburg and Secunda."
+    },
+    {
+      "id": 7,
+      "name": "Clicks Group Pharmacy Assistant Learnership",
+      "category": "Learnerships & Apprenticeships",
+      "target_audience": "Matriculants",
+      "qualification_required": "Matric with English & Maths/Maths Lit",
+      "application_channel": "Online portal",
+      "official_url": "https://careers.clicksgroup.co.za",
+      "description": "Basic (NQF Level 3) and Post-Basic (NQF Level 4) Pharmacy Assistant qualifications with hands-on retail pharmacy experience."
+    },
+    {
+      "id": 8,
+      "name": "FNB FirstJob Learnership",
+      "category": "Learnerships & Apprenticeships",
+      "target_audience": "Unemployed Youth / Matriculants",
+      "qualification_required": "Matric / Diploma / Degree",
+      "application_channel": "Online portal / SA Youth",
+      "official_url": "https://www.firstrand.co.za/careers",
+      "description": "Formal banking, financial services, and administrative training for matriculants and entry-level job seekers."
+    },
+    {
+      "id": 9,
+      "name": "Hollard Insurance Learnership",
+      "category": "Learnerships & Apprenticeships",
+      "target_audience": "Matriculants / Diploma Holders",
+      "qualification_required": "Matric",
+      "application_channel": "Online portal",
+      "official_url": "https://www.hollard.co.za/careers",
+      "description": "NQF Level 4 Short-Term and Long-Term Insurance practical training placements."
+    },
+    {
+      "id": 10,
+      "name": "Dis-Chem Dispensary Support Learnership",
+      "category": "Learnerships & Apprenticeships",
+      "target_audience": "Matriculants",
+      "qualification_required": "Matric with English & Maths",
+      "application_channel": "Online portal",
+      "official_url": "https://www.dischem.co.za/careers",
+      "description": "Hands-on retail pharmacy assistance, stock management, and dispensary support training."
+    },
+    {
+      "id": 11,
+      "name": "SAHPRA Business Administration Learnership",
+      "category": "Learnerships & Apprenticeships",
+      "target_audience": "Unemployed Youth",
+      "qualification_required": "Matric",
+      "application_channel": "Online portal",
+      "official_url": "https://www.sahpra.org.za/vacancies",
+      "description": "12-month NQF Level 4 administrative and business support training with the SA Health Products Regulatory Authority."
+    },
+    {
+      "id": 12,
+      "name": "Universal Healthcare Learnership",
+      "category": "Learnerships & Apprenticeships",
+      "target_audience": "Matriculants (18-35)",
+      "qualification_required": "Matric",
+      "application_channel": "Online portal",
+      "official_url": "https://www.universal.co.za/careers",
+      "description": "Healthcare administration, claims processing, and business support development."
+    },
+    {
+      "id": 13,
+      "name": "Supreme Poultry YES Learnerships",
+      "category": "Learnerships & Apprenticeships",
+      "target_audience": "Unemployed Youth",
+      "qualification_required": "Matric / Abet",
+      "application_channel": "SA Youth / Corporate portal",
+      "official_url": "https://www.countrybird.co.za",
+      "description": "General production, quality assurance, and operational learner placements across North West and Free State."
+    },
+    {
+      "id": 14,
+      "name": "AFGRI Farmer Development Learnership",
+      "category": "Learnerships & Apprenticeships",
+      "target_audience": "Youth in Agriculture",
+      "qualification_required": "Matric / Agricultural qualification",
+      "application_channel": "Online portal",
+      "official_url": "https://www.afgri.co.za/careers",
+      "description": "Practical agricultural skills development and farm management training for youth entering commercial farming."
+    },
+    {
+      "id": 15,
+      "name": "W&RSETA Wholesale & Retail Learnerships",
+      "category": "Learnerships & Apprenticeships",
+      "target_audience": "Unemployed Youth",
+      "qualification_required": "Matric",
+      "application_channel": "SETA / Retail partner portals",
+      "official_url": "https://www.wrseta.org.za",
+      "description": "Retail operations, chain store supervision, logistics, and merchandising qualifications through accredited retail partners."
+    },
+    {
+      "id": 16,
+      "name": "Transnet Artisan in Training (Apprenticeships)",
+      "category": "Learnerships & Apprenticeships",
+      "target_audience": "Technical Matriculants / N2-N6 Holders",
+      "qualification_required": "Matric with Technical subjects / N2-N6",
+      "application_channel": "Online portal",
+      "official_url": "https://www.transnet.net/Careers",
+      "description": "Multi-year artisan preparation in welding, mechanical fitting, electrical engineering, and boilermaking."
+    },
+    {
+      "id": 17,
+      "name": "Woolworths Retail Learnership Programme",
+      "category": "Learnerships & Apprenticeships",
+      "target_audience": "Unemployed Youth",
+      "qualification_required": "Matric",
+      "application_channel": "Online portal",
+      "official_url": "https://www.woolworths.co.za/careers",
+      "description": "Practical store operations, customer service, supply chain, and retail management training."
+    },
+    {
+      "id": 18,
+      "name": "BankSETA Letsema & Kuyasa Learnerships",
+      "category": "Learnerships & Apprenticeships",
+      "target_audience": "Unemployed Matriculants & Graduates",
+      "qualification_required": "Matric (Letsema) / Diploma/Degree (Kuyasa)",
+      "application_channel": "Online portal",
+      "official_url": "https://www.bankseta.org.za",
+      "description": "12-month banking and financial service learnership programmes providing NQF qualifications and bank placements."
+    },
+    {
+      "id": 19,
+      "name": "Pick n Pay Academy Learnerships",
+      "category": "Learnerships & Apprenticeships",
+      "target_audience": "Unemployed Youth",
+      "qualification_required": "Matric",
+      "application_channel": "Online portal / SA Youth",
+      "official_url": "https://www.pnp.co.za/careers",
+      "description": "Retail store management, butchery, bakery, and supply chain skills development."
+    },
+    {
+      "id": 20,
+      "name": "SARS National Talent Pool Internship",
+      "category": "Graduate Internships",
+      "target_audience": "Unemployed Graduates",
+      "qualification_required": "National Diploma / Degree in Finance, IT, Law, or Admin",
+      "application_channel": "Online portal",
+      "official_url": "https://www.sars.gov.za/careers",
+      "description": "Entry-level operational and administrative placements for graduates across SARS divisions nationwide."
+    },
+    {
+      "id": 21,
+      "name": "CSIR Graduate Internship Programme",
+      "category": "Graduate Internships",
+      "target_audience": "STEM Graduates",
+      "qualification_required": "Degree / Honours in Engineering, Science, or IT",
+      "application_channel": "Online portal",
+      "official_url": "https://www.csir.co.za/vacancies",
+      "description": "Research and innovation placements across computer science, engineering, environmental science, and chemistry."
+    },
+    {
+      "id": 22,
+      "name": "Vodacom Early Careers & Graduate Internship",
+      "category": "Graduate Internships",
+      "target_audience": "Tech / Business Graduates",
+      "qualification_required": "Degree in Computer Science, IT, Engineering, or Data Science",
+      "application_channel": "Online portal",
+      "official_url": "https://www.vodacom.co.za/careers",
+      "description": "Specialized roles in Cybersecurity, Software Engineering, Big Data Analytics, and Telecommunications."
+    },
+    {
+      "id": 23,
+      "name": "Wesgro Internship Programme",
+      "category": "Graduate Internships",
+      "target_audience": "Western Cape Graduates",
+      "qualification_required": "Degree / Diploma in Economics, Marketing, Tourism, or Admin",
+      "application_channel": "Online portal",
+      "official_url": "https://www.wesgro.co.za/vacancies",
+      "description": "Trade promotion, investment facilitation, and tourism development internships in the Western Cape."
+    },
+    {
+      "id": 24,
+      "name": "Siemens Energy Communications & Admin Internship",
+      "category": "Graduate Internships",
+      "target_audience": "Communications / Admin Graduates",
+      "qualification_required": "Diploma / Degree in Media, PR, Communication, or Admin",
+      "application_channel": "Online portal",
+      "official_url": "https://jobs.siemens-energy.com",
+      "description": "Hands-on experience in public relations, corporate communications, media handling, and administrative operations."
+    },
+    {
+      "id": 25,
+      "name": "Gauteng Partnership Fund (GPF) Internship",
+      "category": "Graduate Internships",
+      "target_audience": "Property & Finance Graduates",
+      "qualification_required": "Diploma / Degree in Civil Eng, Property Mgmt, Finance, or Town Planning",
+      "application_channel": "Online portal",
+      "official_url": "https://www.gpf.org.za",
+      "description": "Built environment, financial modeling, property management, and affordable housing development experience."
+    },
+    {
+      "id": 26,
+      "name": "Broad Media Graduate Internship",
+      "category": "Graduate Internships",
+      "target_audience": "Journalism & Marketing Graduates",
+      "qualification_required": "Degree in Journalism, Media, English, or Marketing",
+      "application_channel": "Online portal",
+      "official_url": "https://broadmedia.co.za/careers",
+      "description": "Digital news writing, tech reporting, podcast production, and online publishing experience."
+    },
+    {
+      "id": 27,
+      "name": "Nestl\u00e9 Work-Integrated Learning (WIL)",
+      "category": "Graduate Internships",
+      "target_audience": "Food Science & Engineering Students",
+      "qualification_required": "Ongoing Diploma/Degree requiring practical completion",
+      "application_channel": "Online portal",
+      "official_url": "https://www.nestle.co.za/jobs",
+      "description": "12-month in-service training for food technology, biotechnology, analytical chemistry, and chemical engineering students."
+    },
+    {
+      "id": 28,
+      "name": "Transnet Freight Rail Graduate Internship",
+      "category": "Graduate Internships",
+      "target_audience": "Logistics & Corporate Graduates",
+      "qualification_required": "National Diploma / Degree in Logistics, Supply Chain, HR, or Finance",
+      "application_channel": "Online portal",
+      "official_url": "https://www.transnet.net/Careers",
+      "description": "Logistics planning, rail transport management, industrial relations, and business administration."
+    },
+    {
+      "id": 29,
+      "name": "Redefine Properties Internship Programme",
+      "category": "Graduate Internships",
+      "target_audience": "Property & Commercial Graduates",
+      "qualification_required": "Degree in Property Studies, Finance, Accounting, or Real Estate",
+      "application_channel": "Online portal",
+      "official_url": "https://www.redefine.co.za/careers",
+      "description": "Real estate management, asset valuation, property management, and commercial property finance."
+    },
+    {
+      "id": 30,
+      "name": "MiWay IT Support Internship",
+      "category": "Graduate Internships",
+      "target_audience": "IT Graduates",
+      "qualification_required": "Diploma / Degree in Information Technology or Computer Science",
+      "application_channel": "Online portal",
+      "official_url": "https://www.miway.co.za/careers",
+      "description": "Helpdesk support, network troubleshooting, hardware maintenance, and systems administration."
+    },
+    {
+      "id": 31,
+      "name": "Richards Bay Industrial Development Zone (RBIDZ) Internship",
+      "category": "Graduate Internships",
+      "target_audience": "KZN Graduates",
+      "qualification_required": "Diploma / Degree in various fields",
+      "application_channel": "Online portal",
+      "official_url": "https://www.rbidz.co.za",
+      "description": "24-month multi-disciplinary developmental placements in environmental management, engineering, and logistics."
+    },
+    {
+      "id": 32,
+      "name": "Marriott International IT & Admin Internship",
+      "category": "Graduate Internships",
+      "target_audience": "Hospitality & IT Graduates",
+      "qualification_required": "Diploma / Degree in IT, Hospitality, or Admin",
+      "application_channel": "Online portal",
+      "official_url": "https://www.marriott.com/careers",
+      "description": "Hospitality technology support, network administration, and hotel operations management."
+    },
+    {
+      "id": 33,
+      "name": "Standard Bank Graduate Programme",
+      "category": "Graduate Internships",
+      "target_audience": "Commerce, Tech & Math Graduates",
+      "qualification_required": "Degree / Postgrad in Finance, Data, Tech, or Business Science",
+      "application_channel": "Online portal",
+      "official_url": "https://www.standardbank.com/careers",
+      "description": "Accelerated rotational graduate programme across corporate investment banking, personal retail banking, and IT."
+    },
+    {
+      "id": 34,
+      "name": "Discovery Graduate Acceleration Programme (GAP)",
+      "category": "Graduate Internships",
+      "target_audience": "Actuarial, Tech & Business Graduates",
+      "qualification_required": "Degree in Actuarial Science, Analytics, Computer Science, or Business",
+      "application_channel": "Online portal",
+      "official_url": "https://www.discovery.co.za/corporate/careers",
+      "description": "Structured corporate leadership development, product design, health insurance analytics, and tech engineering."
+    },
+    {
+      "id": 35,
+      "name": "MTN Graduate Development Programme",
+      "category": "Graduate Internships",
+      "target_audience": "Telecoms & Digital Tech Graduates",
+      "qualification_required": "Degree in Engineering, Computer Science, Marketing, or Finance",
+      "application_channel": "Online portal",
+      "official_url": "https://www.mtn.com/careers",
+      "description": "Hands-on experience in telecommunications network design, cloud infrastructure, fintech, and digital sales."
+    },
+    {
+      "id": 36,
+      "name": "Exxaro Graduate Development Programme",
+      "category": "Graduate Internships",
+      "target_audience": "Mining & Engineering Graduates",
+      "qualification_required": "BSc / BEng in Mining, Chemical, Mechanical, or Electrical Engineering",
+      "application_channel": "Online portal",
+      "official_url": "https://www.exxaro.com/careers",
+      "description": "Structured technical training and mine operational exposure toward professional engineering registration."
+    },
+    {
+      "id": 37,
+      "name": "Shoprite / Usave Graduate Management Trainee Programme",
+      "category": "Graduate Internships",
+      "target_audience": "Retail & Logistics Graduates",
+      "qualification_required": "Degree / Diploma in Retail, Supply Chain, Logistics, or HR",
+      "application_channel": "Online portal",
+      "official_url": "https://www.shopriteholdings.co.za/careers",
+      "description": "Retail store management, distribution center logistics, and merchandising exposure."
+    },
+    {
+      "id": 38,
+      "name": "NSFAS (National Student Financial Aid Scheme)",
+      "category": "Student Bursaries & Funding",
+      "target_audience": "Undergraduate Students",
+      "qualification_required": "Matric / Enrolled at TVET or University (Household Income < R350,000/yr)",
+      "application_channel": "Online portal",
+      "official_url": "https://my.nsfas.org.za",
+      "description": "Comprehensive state funding covering tuition, registration fees, accommodation, transport, books, and living allowances."
+    },
+    {
+      "id": 39,
+      "name": "Funza Lushaka Bursary",
+      "category": "Student Bursaries & Funding",
+      "target_audience": "Teaching Students",
+      "qualification_required": "Accepted for BEd or PGCE in priority subjects",
+      "application_channel": "Online portal",
+      "official_url": "https://funzalushaka.doe.gov.za",
+      "description": "Full bursary for prospective teachers, with mandatory placement in public schools upon graduation."
+    },
+    {
+      "id": 40,
+      "name": "Sibanye-Stillwater External Bursary Scheme",
+      "category": "Student Bursaries & Funding",
+      "target_audience": "Mining & Engineering Students",
+      "qualification_required": "Matric / University Enrolled in Mining, Metallurgy, or Geology",
+      "application_channel": "Online portal",
+      "official_url": "https://www.sibanyestillwater.com/careers",
+      "description": "Full funding for students pursuing mining engineering, extraction metallurgy, geology, and mechanical engineering."
+    },
+    {
+      "id": 41,
+      "name": "Vodacom Bursary Scheme",
+      "category": "Student Bursaries & Funding",
+      "target_audience": "STEM Students",
+      "qualification_required": "Matric with high marks in Maths & Science",
+      "application_channel": "Online portal",
+      "official_url": "https://www.vodacom.co.za/bursaries",
+      "description": "Full tertiary tuition support for Computer Science, Computer Engineering, Information Technology, and Data Science."
+    },
+    {
+      "id": 42,
+      "name": "Toyota South Africa Motors (TSAM) Bursary",
+      "category": "Student Bursaries & Funding",
+      "target_audience": "Engineering, Commerce & Tech Students",
+      "qualification_required": "Matric with 70%+ average",
+      "application_channel": "Online portal",
+      "official_url": "https://www.toyota.co.za/careers",
+      "description": "Tuition, book fees, and living allowances for mechanical, industrial, electrical engineering, supply chain, and IT."
+    },
+    {
+      "id": 43,
+      "name": "Nedbank Bursary Fund",
+      "category": "Student Bursaries & Funding",
+      "target_audience": "Undergraduate Students in Finance/Tech",
+      "qualification_required": "Matric / Tertiary Enrolled (Minimum 65% average)",
+      "application_channel": "Online portal",
+      "official_url": "https://www.nedbank.co.za/bursaries",
+      "description": "Funding for under-resourced students pursuing degrees in quantitative finance, computer science, data analytics, and economics."
+    },
+    {
+      "id": 44,
+      "name": "Monocle Foundation Bursary",
+      "category": "Student Bursaries & Funding",
+      "target_audience": "Quantitative & Tech Students",
+      "qualification_required": "Matric / Enrolled at university in Maths, Stats, Finance, or IT",
+      "application_channel": "Online portal",
+      "official_url": "https://www.monoclegroup.com",
+      "description": "Higher education funding and mentorship for quantitative degrees, finance, and technology fields."
+    },
+    {
+      "id": 45,
+      "name": "Services SETA Bursary Scheme",
+      "category": "Student Bursaries & Funding",
+      "target_audience": "TVET & University Students",
+      "qualification_required": "Accepted at public TVET College or University",
+      "application_channel": "Online portal",
+      "official_url": "https://www.servicesseta.org.za",
+      "description": "Bursaries covering diplomas, degrees, and TVET certificates across service-industry disciplines."
+    },
+    {
+      "id": 46,
+      "name": "City of Johannesburg Municipal Bursary",
+      "category": "Student Bursaries & Funding",
+      "target_audience": "Johannesburg Residents",
+      "qualification_required": "Matriculant resident in Johannesburg studying scarce skills",
+      "application_channel": "Online portal / Municipal offices",
+      "official_url": "https://www.joburg.org.za",
+      "description": "Financial assistance for municipal residents studying engineering, town planning, finance, and IT."
+    },
+    {
+      "id": 47,
+      "name": "DHET International Scholarship Opportunities",
+      "category": "Student Bursaries & Funding",
+      "target_audience": "Postgraduate & High-achieving Undergrads",
+      "qualification_required": "Bachelor Degree / High Academic Achievement",
+      "application_channel": "Online portal",
+      "official_url": "https://www.international-scholarships.dhet.gov.za",
+      "description": "Foreign government exchange scholarships sponsored in partnership with the Department of Higher Education & Training."
+    },
+    {
+      "id": 48,
+      "name": "ISFAP (Inkunzi Student Financial Aid Programme)",
+      "category": "Student Bursaries & Funding",
+      "target_audience": "Missing Middle Students",
+      "qualification_required": "Household income R350k - R600k studying critical skills",
+      "application_channel": "Online portal",
+      "official_url": "https://www.isfap.org.za",
+      "description": "Wraparound funding, tuition, accommodation, and stipend support for missing-middle university students studying critical skills."
+    },
+    {
+      "id": 49,
+      "name": "Sasol Agriculture & STEM Bursary Scheme",
+      "category": "Student Bursaries & Funding",
+      "target_audience": "STEM Undergraduates",
+      "qualification_required": "Matric with 70%+ in Maths and Physical Science",
+      "application_channel": "Online portal",
+      "official_url": "https://www.sasolbursaries.com",
+      "description": "Comprehensive bursary including tuition, residence fees, laptop allowance, and vacation work opportunities."
+    },
+    {
+      "id": 50,
+      "name": "NYDA Business Grant Programme",
+      "category": "Entrepreneurship & Business Grants",
+      "target_audience": "Youth Entrepreneurs (18-35)",
+      "qualification_required": "Youth-owned business / Start-up business plan",
+      "application_channel": "Online portal / NYDA Branches",
+      "official_url": "https://erp.nyda.gov.za",
+      "description": "Non-repayable micro-finance grants ranging from R1,000 to R250,000 for youth-owned enterprises following business training."
+    },
+    {
+      "id": 51,
+      "name": "NYDA Youth Co-operative Development Programme (YCDP)",
+      "category": "Entrepreneurship & Business Grants",
+      "target_audience": "Youth Co-operatives",
+      "qualification_required": "Registered Co-operative (5+ youth members)",
+      "application_channel": "NYDA Branch offices",
+      "official_url": "https://www.nyda.gov.za",
+      "description": "Financial grants, technical support, and operational mentorship for youth-owned primary co-operatives."
+    },
+    {
+      "id": 52,
+      "name": "SEDA Small Enterprise Incubation & Mentorship",
+      "category": "Entrepreneurship & Business Grants",
+      "target_audience": "Start-ups & Early-stage Business Founders",
+      "qualification_required": "Registered micro/small enterprise or concept",
+      "application_channel": "Online portal / SEDA Service Centres",
+      "official_url": "https://www.seda.org.za",
+      "description": "Business incubation, technical advice, prototype testing, compliance guidance, and pitching mentorship."
+    },
+    {
+      "id": 53,
+      "name": "Township & Rural Spaza Shop Support Fund",
+      "category": "Entrepreneurship & Business Grants",
+      "target_audience": "Township / Rural Youth Traders",
+      "qualification_required": "Informal trader or spaza shop owner",
+      "application_channel": "Local NYDA & SEDA offices",
+      "official_url": "https://www.nyda.gov.za",
+      "description": "Targeted capital equipment vouchers, stock buy-in assistance, and basic book-keeping training for youth informal traders."
+    },
+    {
+      "id": 54,
+      "name": "NYDA Market Linkages Programme",
+      "category": "Entrepreneurship & Business Grants",
+      "target_audience": "Active Youth Businesses",
+      "qualification_required": "Operating youth business with market-ready products",
+      "application_channel": "Online portal / NYDA Offices",
+      "official_url": "https://www.nyda.gov.za",
+      "description": "Assists youth enterprises in gaining access to corporate supply chains, trade fairs, procurement opportunities, and state tenders."
+    },
+    {
+      "id": 55,
+      "name": "SAB Foundation KickStart Boost Programme",
+      "category": "Entrepreneurship & Business Grants",
+      "target_audience": "Young Social Entrepreneurs & Start-ups",
+      "qualification_required": "Operating youth-owned micro-business (18-35)",
+      "application_channel": "Online portal",
+      "official_url": "https://sabfoundation.co.za",
+      "description": "Grant funding, technical coaching, business development training, and supply chain readiness support."
+    },
+    {
+      "id": 56,
+      "name": "IDC Gro-E Youth Scheme",
+      "category": "Entrepreneurship & Business Grants",
+      "target_audience": "Industrial Youth Businesses",
+      "qualification_required": "Youth-owned business in manufacturing, tech, or green energy",
+      "application_channel": "Online portal",
+      "official_url": "https://www.idc.co.za",
+      "description": "Concessionary loan and equity funding for youth-owned commercial businesses driving job creation."
+    },
+    {
+      "id": 57,
+      "name": "NEF Youth Enterprise Fund",
+      "category": "Entrepreneurship & Business Grants",
+      "target_audience": "Black Youth Entrepreneurs",
+      "qualification_required": "51%+ Black youth owned commercially viable business",
+      "application_channel": "Online portal",
+      "official_url": "https://www.nefcorp.co.za",
+      "description": "Financial support combining debt and equity instruments for start-up, expansion, and franchise acquisition."
+    },
+    {
+      "id": 58,
+      "name": "WeThinkCode_ Software Engineering Programme",
+      "category": "Tech Bootcamps & Digital Skills",
+      "target_audience": "Youth (17-35)",
+      "qualification_required": "No formal qualifications required (Logical reasoning assessment)",
+      "application_channel": "Online portal",
+      "official_url": "https://www.wethinkcode.co.za",
+      "description": "Tuition-free 2-year peer-to-peer software development training programme with guaranteed workplace internships."
+    },
+    {
+      "id": 59,
+      "name": "CapaCiTi Tech Skills Acceleration Academy",
+      "category": "Tech Bootcamps & Digital Skills",
+      "target_audience": "Unemployed Youth",
+      "qualification_required": "Matric / Diploma / Degree",
+      "application_channel": "Online portal",
+      "official_url": "https://www.capaciti.org.za",
+      "description": "Bootcamps in Data Analytics, Full-stack Web Development, Cloud Computing, and Software Testing with employer placements."
+    },
+    {
+      "id": 60,
+      "name": "mLab Southern Africa Tech Incubation & Skills",
+      "category": "Tech Bootcamps & Digital Skills",
+      "target_audience": "Young Mobile & Web Developers",
+      "qualification_required": "Basic coding knowledge / Tech interest",
+      "application_channel": "Online portal",
+      "official_url": "https://mlab.co.za",
+      "description": "App development training, data science bootcamps, and startup acceleration for tech innovation."
+    },
+    {
+      "id": 61,
+      "name": "Umuzi Data Science & Web Development Academy",
+      "category": "Tech Bootcamps & Digital Skills",
+      "target_audience": "Unemployed Youth (18-30)",
+      "qualification_required": "Matric",
+      "application_channel": "Online portal",
+      "official_url": "https://www.umuzi.org",
+      "description": "Paid 12-month tech learners in UI/UX Design, Data Engineering, Cloud DevOps, and Web Development."
+    },
+    {
+      "id": 62,
+      "name": "Expanded Public Works Programme (EPWP)",
+      "category": "Community, Volunteering & Public Works",
+      "target_audience": "Unemployed Youth (16-35)",
+      "qualification_required": "None / Grade 10 / Matric",
+      "application_channel": "Local Municipal Offices / Provincial Portals",
+      "official_url": "https://www.epwp.gov.za",
+      "description": "Temporary work contracts providing work experience, stipends, and skills development in environmental, infrastructure, and social projects."
+    },
+    {
+      "id": 63,
+      "name": "YearBeyond (YeBo) Youth Service Programme",
+      "category": "Community, Volunteering & Public Works",
+      "target_audience": "Youth aged 18-25",
+      "qualification_required": "Matric",
+      "application_channel": "Online portal",
+      "official_url": "https://www.yearbeyond.org.za",
+      "description": "12-month paid volunteering and peer mentorship programme in primary schools, libraries, and community centres."
+    },
+    {
+      "id": 64,
+      "name": "National Youth Service (NYS) Programme",
+      "category": "Community, Volunteering & Public Works",
+      "target_audience": "Unemployed Youth (18-35)",
+      "qualification_required": "Matric / Abet",
+      "application_channel": "SA Youth platform",
+      "official_url": "https://sayouth.mobi",
+      "description": "Structured community development initiatives combined with technical accredited training and work stipends."
+    },
+    {
+      "id": 65,
+      "name": "Gauteng City Region Academy (GCRA) Workplace Exposure",
+      "category": "Community, Volunteering & Public Works",
+      "target_audience": "Gauteng Resident Youth",
+      "qualification_required": "Matric / TVET Diploma / Degree",
+      "application_channel": "Online portal",
+      "official_url": "https://gcra.gauteng.gov.za",
+      "description": "Provincial workplace experience placements, learnerships, and bursary funding for Gauteng residents."
+    },
+    {
+      "id": 66,
+      "name": "Western Cape Pay Project (First Work Experience)",
+      "category": "Community, Volunteering & Public Works",
+      "target_audience": "Western Cape Youth without work experience",
+      "qualification_required": "Matric",
+      "application_channel": "Online portal",
+      "official_url": "https://www.westerncape.gov.za/jobs",
+      "description": "Entry-level administrative and public administration workplace exposure across Western Cape provincial departments."
+    },
+    {
+      "id": 67,
+      "name": "Chrysalis Academy Youth Leadership Programme",
+      "category": "Community, Volunteering & Public Works",
+      "target_audience": "Western Cape Unemployed Youth (18-25)",
+      "qualification_required": "Grade 9 - Matric",
+      "application_channel": "Online / Physical Application",
+      "official_url": "https://chrysalisacademy.org.za",
+      "description": "3-month residential personal development, outdoor leadership, and job readiness training followed by work placement."
+    },
+    {
+      "id": 68,
+      "name": "SANParks Youth Environmental Service (YES)",
+      "category": "Community, Volunteering & Public Works",
+      "target_audience": "Youth interested in Conservation",
+      "qualification_required": "Matric",
+      "application_channel": "Online portal",
+      "official_url": "https://www.sanparks.org",
+      "description": "Environmental management, eco-tourism, anti-poaching assistance, and park operations work exposure."
+    },
+    {
+      "id": 69,
+      "name": "Social Employment Fund (SEF)",
+      "category": "Community, Volunteering & Public Works",
+      "target_audience": "Unemployed Youth in Communities",
+      "qualification_required": "None",
+      "application_channel": "Partner NPO platforms / SA Youth",
+      "official_url": "https://www.idc.co.za/sef",
+      "description": "Part-time work in community safety, urban farming, early childhood development, and recycling."
+    },
+    {
+      "id": 70,
+      "name": "City of Cape Town Junior Commissioner & Youth Development",
+      "category": "Community, Volunteering & Public Works",
+      "target_audience": "Cape Town Residents (18-35)",
+      "qualification_required": "Matric / Tertiary qualification",
+      "application_channel": "Online portal",
+      "official_url": "https://www.capetown.gov.za",
+      "description": "Civic participation, community leadership training, and entry-level municipal administrative internships."
+    }
+  ],
+  "total_records": 70
+}

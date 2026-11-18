@@ -36,49 +36,115 @@
       <div id="opportunity-error" class="alert alert-danger" role="alert" hidden></div>
       <div id="opportunity-content" hidden>
         <div class="admin-heading-row">
-          <div><p class="admin-eyebrow">SOURCE-CHECKED LISTINGS</p><h1>Manage opportunities</h1><p class="admin-subtitle">Drafts stay private until an administrator checks the official listing and application page.</p></div>
+          <div><p class="admin-eyebrow">OPPORTUNITY REVIEW &amp; PUBLISHING</p><h1>Manage opportunities</h1><p class="admin-subtitle">Save drafts, review official sources, approve verified listings, then publish them separately.</p></div>
           <a class="btn admin-primary-action" href="dashboard.html"><span class="material-symbols-outlined" aria-hidden="true">space_dashboard</span>Admin overview</a>
         </div>
 
+        <section class="row g-3 admin-opportunity-metrics" aria-label="Opportunity summary">
+          <div class="col-6 col-xl-3"><article class="admin-metric"><div class="admin-metric-top"><span>Total opportunities</span><span class="material-symbols-outlined" aria-hidden="true">work_outline</span></div><strong id="metric-opportunity-total">—</strong><small>All records, including archived</small></article></div>
+          <div class="col-6 col-xl-3"><article class="admin-metric is-review"><div class="admin-metric-top"><span>Needs review</span><span class="material-symbols-outlined" aria-hidden="true">fact_check</span></div><strong id="metric-opportunity-review">—</strong><small>Incomplete or pending checks</small></article></div>
+          <div class="col-6 col-xl-3"><article class="admin-metric is-verified"><div class="admin-metric-top"><span>Verified opportunities</span><span class="material-symbols-outlined" aria-hidden="true">verified</span></div><strong id="metric-opportunity-verified">—</strong><small>Approved by an administrator</small></article></div>
+          <div class="col-6 col-xl-3"><article class="admin-metric is-published"><div class="admin-metric-top"><span>Published opportunities</span><span class="material-symbols-outlined" aria-hidden="true">campaign</span></div><strong id="metric-opportunity-published">—</strong><small>Visible on the youth portal</small></article></div>
+        </section>
+
         <section class="admin-panel admin-opportunity-editor" aria-labelledby="opportunity-form-title">
           <div class="admin-panel-heading"><div><p class="admin-eyebrow">OFFICIAL SOURCE REQUIRED</p><h2 id="opportunity-form-title">Add opportunity</h2></div><span class="material-symbols-outlined" aria-hidden="true">post_add</span></div>
-          <p class="admin-opportunity-note">Use a specific official notice page and the direct application page. Do not use an organisation homepage as the application link unless the notice instructs applicants to apply there.</p>
+          <p class="admin-opportunity-note">Use a specific announcement for vacancies. For programmes and platforms, describe their purpose accurately. Never guess links or closing dates; record missing or unconfirmed details and return to them for review.</p>
           <form id="opportunity-form" class="admin-opportunity-form">
             <input type="hidden" name="id" />
-            <div class="admin-opportunity-fields">
+            <section class="admin-form-section" aria-labelledby="opportunity-info-heading">
+              <h3 id="opportunity-info-heading">A. Opportunity information</h3>
+              <div class="admin-opportunity-fields">
               <div class="admin-field"><label for="opportunity-title">Title</label><input id="opportunity-title" name="title" required minlength="3" maxlength="180" /></div>
               <div class="admin-field"><label for="opportunity-organisation">Organisation</label><input id="opportunity-organisation" name="organisation" required minlength="2" maxlength="180" /></div>
               <div class="admin-field"><label for="opportunity-category">Category</label><select id="opportunity-category" name="category" required>
-                <option value="">Choose category</option><option value="job">Job</option><option value="internship">Internship</option><option value="learnership">Learnership</option><option value="bursary">Bursary</option><option value="apprenticeship">Apprenticeship</option><option value="course">Course</option><option value="free-course">Free course</option><option value="skills-programme">Skills programme</option><option value="career-event">Career event</option>
+                <option value="">Choose category</option>
               </select></div>
+              <div class="admin-field"><label for="opportunity-listing-type">Listing type</label><select id="opportunity-listing-type" name="listing_type" required>
+                <option value="">Choose listing type</option>
+              </select></div>
+              <div class="admin-field admin-field-wide"><label for="opportunity-description">Description</label><textarea id="opportunity-description" name="description" required minlength="10" maxlength="10000" rows="3"></textarea></div>
+              </div>
+            </section>
+            <section class="admin-form-section" aria-labelledby="opportunity-eligibility-heading">
+              <h3 id="opportunity-eligibility-heading">B. Location and eligibility</h3>
+              <div class="admin-opportunity-fields">
               <div class="admin-field"><label for="opportunity-province">Province</label><select id="opportunity-province" name="province" required>
                 <option value="">Choose province</option><option>National</option><option>Eastern Cape</option><option>Free State</option><option>Gauteng</option><option>KwaZulu-Natal</option><option>Limpopo</option><option>Mpumalanga</option><option>North West</option><option>Northern Cape</option><option>Western Cape</option>
               </select></div>
               <div class="admin-field"><label for="opportunity-location">Town or location</label><input id="opportunity-location" name="location" placeholder="As stated in the official notice" maxlength="120" /></div>
-              <div class="admin-field"><label for="opportunity-deadline">Closing date</label><input id="opportunity-deadline" name="application_deadline" type="date" required /></div>
               <div class="admin-field"><label for="opportunity-minimum">Minimum qualification</label><input id="opportunity-minimum" name="minimum_qualification" required minlength="2" maxlength="300" /></div>
-              <div class="admin-field admin-field-wide"><label for="opportunity-description">Description</label><textarea id="opportunity-description" name="description" required minlength="10" maxlength="10000" rows="3"></textarea></div>
               <div class="admin-field admin-field-wide"><label for="opportunity-eligibility">Eligibility requirements <span>(one per line)</span></label><textarea id="opportunity-eligibility" name="eligibility" required rows="3"></textarea></div>
-              <div class="admin-field admin-field-wide"><label for="opportunity-source">Official opportunity source URL</label><input id="opportunity-source" name="source_url" type="url" required placeholder="https://official-site.example/specific-notice" /></div>
-              <div class="admin-field admin-field-wide"><label for="opportunity-application">Direct application URL</label><input id="opportunity-application" name="application_url" type="url" required placeholder="https://official-site.example/apply/specific-opportunity" /></div>
-            </div>
-            <div class="admin-opportunity-form-actions"><button class="btn admin-primary-action" id="opportunity-submit" type="submit"><span class="material-symbols-outlined" aria-hidden="true">save</span>Save as unverified</button><button class="btn btn-outline-secondary" id="opportunity-cancel-edit" type="button" hidden>Cancel edit</button><span id="opportunity-form-status" role="status"></span></div>
+              </div>
+            </section>
+            <section class="admin-form-section" aria-labelledby="opportunity-application-heading">
+              <h3 id="opportunity-application-heading">C. Application information</h3>
+              <div class="admin-opportunity-fields">
+              <div class="admin-field"><label for="opportunity-deadline-status">Closing date status</label><select id="opportunity-deadline-status" name="deadline_status" required>
+                <option value="requires_verification">Date requires verification</option><option value="confirmed">Confirmed from official source</option><option value="no_fixed_date">No fixed closing date</option>
+              </select></div>
+              <div class="admin-field"><label for="opportunity-deadline">Closing date</label><input id="opportunity-deadline" name="application_deadline" type="date" /></div>
+              <div class="admin-field admin-field-wide"><label for="opportunity-source">Official source or announcement URL</label><input id="opportunity-source" name="source_url" type="url" placeholder="https://official-site.example/notice" /><label class="admin-inline-confirmation"><input id="opportunity-specific-notice" name="source_is_specific_notice" type="checkbox" /><span>This is the specific official announcement for this opportunity</span></label></div>
+              <div class="admin-field admin-field-wide"><label for="opportunity-application">Direct application or programme URL</label><input id="opportunity-application" name="application_url" type="url" placeholder="https://official-site.example/apply" /><label class="admin-inline-confirmation"><input id="opportunity-application-confirmed" name="application_url_confirmed" type="checkbox" /><span>The official source directs applicants to this destination</span></label></div>
+              </div>
+            </section>
+            <section class="admin-form-section" aria-labelledby="opportunity-submit-heading">
+              <h3 id="opportunity-submit-heading">D. Submission actions</h3>
+              <div class="admin-opportunity-form-actions"><button class="btn admin-primary-action" id="opportunity-submit" type="submit" name="intent" value="draft"><span class="material-symbols-outlined" aria-hidden="true">save</span>Save as draft</button><button class="btn btn-outline-primary" id="opportunity-submit-review" type="submit" name="intent" value="submit"><span class="material-symbols-outlined" aria-hidden="true">send</span>Submit for verification</button><button class="btn btn-outline-secondary" id="opportunity-cancel-edit" type="button" hidden>Cancel edit</button><span id="opportunity-form-status" role="status" aria-live="polite"></span></div>
+            </section>
           </form>
         </section>
 
         <section class="admin-panel admin-opportunity-records" aria-labelledby="opportunity-records-title">
-          <div class="admin-panel-heading"><div><p class="admin-eyebrow">ADMIN-ONLY RECORDS</p><h2 id="opportunity-records-title">All opportunity records</h2></div><span id="opportunity-record-count" class="admin-record-count">0 records</span></div>
+          <div class="admin-panel-heading"><div><p class="admin-eyebrow">ADMIN-ONLY RECORDS</p><h2 id="opportunity-records-title">Opportunity records</h2></div><span id="opportunity-record-count" class="admin-record-count">0 records</span></div>
+          <div id="opportunity-tabs" class="admin-opportunity-tabs" role="tablist" aria-label="Filter opportunities by workflow status">
+            <button type="button" role="tab" aria-selected="true" data-status-tab="all">All records <span>0</span></button>
+            <button type="button" role="tab" aria-selected="false" data-status-tab="draft">Drafts <span>0</span></button>
+            <button type="button" role="tab" aria-selected="false" data-status-tab="pending_verification">Pending verification <span>0</span></button>
+            <button type="button" role="tab" aria-selected="false" data-status-tab="verified">Verified <span>0</span></button>
+            <button type="button" role="tab" aria-selected="false" data-status-tab="published">Published <span>0</span></button>
+            <button type="button" role="tab" aria-selected="false" data-status-tab="archived">Archived <span>0</span></button>
+          </div>
+          <div class="admin-opportunity-filters" aria-label="Search and filter opportunity records">
+            <label class="admin-filter-search" for="opportunity-search">Search title or organisation<input id="opportunity-search" type="search" placeholder="Search opportunities" /></label>
+            <label for="opportunity-filter-category">Category<select id="opportunity-filter-category"><option value="">All categories</option></select></label>
+            <label for="opportunity-filter-province">Province<select id="opportunity-filter-province"><option value="">All provinces</option></select></label>
+            <label for="opportunity-filter-type">Listing type<select id="opportunity-filter-type"><option value="">All listing types</option></select></label>
+            <label for="opportunity-filter-verification">Verification status<select id="opportunity-filter-verification"><option value="">All verification statuses</option><option value="draft">Draft</option><option value="pending_verification">Pending verification</option><option value="verified">Verified</option><option value="rejected">Rejected</option></select></label>
+            <label for="opportunity-sort-closing">Closing date<select id="opportunity-sort-closing"><option value="soonest">Soonest first</option><option value="latest">Latest first</option></select></label>
+          </div>
           <div class="table-responsive">
             <table class="table admin-table admin-opportunity-table align-middle mb-0">
-              <thead><tr><th scope="col">Opportunity</th><th scope="col">Official links</th><th scope="col">Closing</th><th scope="col">Status / checked</th><th scope="col">Admin actions</th></tr></thead>
-              <tbody id="opportunity-records-body"><tr><td colspan="5" class="text-center">Loading records…</td></tr></tbody>
+              <thead><tr><th scope="col">Opportunity</th><th scope="col">Category</th><th scope="col">Listing type</th><th scope="col">Province / location</th><th scope="col">Closing date</th><th scope="col">Verification</th><th scope="col">Publication</th><th scope="col">Actions</th></tr></thead>
+              <tbody id="opportunity-records-body"><tr><td colspan="8" class="text-center">Loading records…</td></tr></tbody>
             </table>
           </div>
+          <div id="opportunity-pagination" class="admin-opportunity-pagination" aria-label="Opportunity list pagination"></div>
         </section>
       </div>
     </main>
   </div>
+  <dialog id="opportunity-review-dialog" class="admin-review-dialog" aria-labelledby="review-dialog-title">
+    <div class="admin-review-dialog-header"><div><p class="admin-eyebrow">OPPORTUNITY REVIEW</p><h2 id="review-dialog-title">Review opportunity</h2></div><button id="review-dialog-close" class="btn btn-sm btn-outline-secondary" type="button" aria-label="Close review dialog"><span class="material-symbols-outlined" aria-hidden="true">close</span></button></div>
+    <div id="review-opportunity-details" class="admin-review-details"></div>
+    <form id="opportunity-review-form">
+      <fieldset id="review-checklist" class="admin-review-checklist">
+        <legend>Verification checklist</legend>
+        <label><input name="official_organisation_confirmed" type="checkbox" /><span>Official organisation confirmed</span></label>
+        <label><input name="official_source_confirmed" type="checkbox" /><span>Official announcement or programme page checked</span></label>
+        <label><input name="application_url_confirmed" type="checkbox" /><span>Application destination checked</span></label>
+        <label class="admin-review-date-row"><span>Closing date confirmed or no fixed date</span><select id="review-deadline-status" name="deadline_status"><option value="requires_verification">Requires verification</option><option value="confirmed">Confirmed from official source</option><option value="no_fixed_date">No fixed closing date</option></select></label>
+        <label><input name="eligibility_confirmed" type="checkbox" /><span>Eligibility requirements checked</span></label>
+        <label><input name="listing_type_confirmed" type="checkbox" /><span>Listing type confirmed</span></label>
+      </fieldset>
+      <label class="admin-review-notes" for="opportunity-review-notes">Administrator review notes<textarea id="opportunity-review-notes" name="review_notes" maxlength="5000" rows="3"></textarea></label>
+      <div id="review-dialog-status" class="admin-review-status" role="status" aria-live="polite"></div>
+      <div id="review-dialog-actions" class="admin-review-actions"><button id="review-save" class="btn btn-outline-primary" type="button">Save review</button><button id="review-reject" class="btn btn-outline-danger" type="button">Reject</button><button id="review-approve" class="btn btn-success" type="button">Approve</button></div>
+    </form>
+  </dialog>
+  <script src="../js/config.js"></script>
   <script src="../js/portal-api.js"></script>
+  <script src="../js/opportunity-categories.js"></script>
   <script src="../js/admin-opportunities.js"></script>
 </body>
 </html>

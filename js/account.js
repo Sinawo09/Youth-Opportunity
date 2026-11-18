@@ -30,6 +30,12 @@ function showAccountForm(formName) {
   document.getElementById(showingLogin ? 'login-email' : 'register-name').focus();
 }
 
+function dashboardPathForRole(role) {
+  if (role === 'admin') return 'admin/dashboard.html';
+  if (role === 'staff') return 'staff/dashboard.html';
+  return 'dashboard.html';
+}
+
 async function submitAccountForm(form, endpoint) {
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
@@ -42,11 +48,13 @@ async function submitAccountForm(form, endpoint) {
       const result = await PortalApi.request(endpoint, { method: 'POST', body: JSON.stringify(body) });
       if (result.session) PortalApi.saveSession(result.session);
       if (result.session && result.user) {
-        window.location.replace(result.user.role === 'admin' ? 'admin/dashboard.html' : 'dashboard.html');
+        window.location.replace(dashboardPathForRole(result.user.role));
         return;
       }
       showAccountMessage(result.message || 'Signed in successfully.');
-      form.reset();
+      if (endpoint === '/auth/register') {
+        form.reset();
+      }
     } catch (error) {
       showAccountMessage(error.message, true);
     } finally {
@@ -58,6 +66,18 @@ async function submitAccountForm(form, endpoint) {
 document.addEventListener('DOMContentLoaded', async () => {
   submitAccountForm(document.getElementById('register-form'), '/auth/register');
   submitAccountForm(document.getElementById('login-form'), '/auth/login');
+
+  const resendForm = document.getElementById('resend-verification-form');
+  if (resendForm) {
+    resendForm.hidden = true;
+  }
+
+  const verificationToken = new URLSearchParams(window.location.search).get('verify');
+  if (verificationToken) {
+    history.replaceState(null, '', window.location.pathname);
+    showAccountForm('login');
+    showAccountMessage('Email verification is no longer required. Please sign in.', false);
+  }
 
   document.getElementById('show-login').addEventListener('click', (event) => {
     event.preventDefault();
@@ -82,7 +102,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   if (PortalApi.getSession()?.access_token) {
     try {
       const result = await PortalApi.request('/auth/me');
-      window.location.replace(result.user.role === 'admin' ? 'admin/dashboard.html' : 'dashboard.html');
+      window.location.replace(dashboardPathForRole(result.user.role));
     } catch (error) {
       PortalApi.clearSession();
       showAccountMessage(error.message, true);

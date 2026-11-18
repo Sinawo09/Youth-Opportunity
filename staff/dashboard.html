@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Support team workspace for managing youth assistance requests." />
+  <title>Support workspace – Youth Opportunity Portal</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/support-dashboard.css" />
+</head>
+<body class="support-page">
+  <a href="#support-main" class="skip-link">Skip to support requests</a>
+  <div class="support-shell">
+    <aside class="support-sidebar" aria-label="Team member navigation">
+      <a class="support-brand" href="../index.html"><span class="material-symbols-outlined" aria-hidden="true">support_agent</span><span>Youth Opportunity <strong>Support</strong></span></a>
+      <p class="support-sidebar-label">WORKSPACE</p>
+      <nav class="support-nav">
+        <a class="is-current" href="#overview"><span class="material-symbols-outlined" aria-hidden="true">space_dashboard</span>Overview</a>
+        <a href="#queries"><span class="material-symbols-outlined" aria-hidden="true">inbox</span>Assigned queries</a>
+        <button id="support-profile-open" type="button"><span class="material-symbols-outlined" aria-hidden="true">account_circle</span>My profile</button>
+      </nav>
+      <div class="support-sidebar-note"><span class="material-symbols-outlined" aria-hidden="true">verified_user</span><span>Access is limited to requests assigned to your account.</span></div>
+    </aside>
+
+    <div class="support-app">
+      <header class="support-topbar">
+        <form id="support-search-form" class="support-search" role="search">
+          <label class="visually-hidden" for="support-search">Search assigned queries</label>
+          <span class="material-symbols-outlined" aria-hidden="true">search</span>
+          <input id="support-search" type="search" placeholder="Search candidate, request ID or subject" autocomplete="off" />
+        </form>
+        <div class="support-top-actions">
+          <div class="support-notification-wrap">
+            <button id="support-notifications-toggle" class="support-icon-button" type="button" aria-label="Open notifications" aria-expanded="false" aria-controls="support-notifications">
+              <span class="material-symbols-outlined" aria-hidden="true">notifications</span><span id="support-notification-count" class="support-notification-count" hidden>0</span>
+            </button>
+            <section id="support-notifications" class="support-notifications" aria-label="Recent notifications" hidden>
+              <div class="support-notifications-heading"><h2>Recent activity</h2><button id="support-notifications-close" class="support-icon-button" type="button" aria-label="Close notifications"><span class="material-symbols-outlined" aria-hidden="true">close</span></button></div>
+              <div id="support-notification-list"><p class="support-empty-list">No recent activity.</p></div>
+            </section>
+          </div>
+          <div class="support-identity"><span class="material-symbols-outlined" aria-hidden="true">account_circle</span><span><strong id="support-user-name">Team member</strong><small id="support-user-email">Loading profile…</small></span></div>
+          <button id="support-logout" class="btn support-logout" type="button"><span class="material-symbols-outlined" aria-hidden="true">logout</span><span>Log out</span></button>
+        </div>
+      </header>
+
+      <main id="support-main" class="support-main">
+        <div id="overview" class="support-heading">
+          <div><p class="support-eyebrow">CANDIDATE CARE</p><h1 id="support-page-title">Team member dashboard</h1><p id="support-page-subtitle">Your assigned candidate requests and follow-up activity.</p></div>
+          <button id="support-refresh" class="btn support-refresh" type="button"><span class="material-symbols-outlined" aria-hidden="true">refresh</span>Refresh</button>
+        </div>
+        <p id="support-message" class="support-message" role="status" aria-live="polite" hidden></p>
+        <div id="support-loading" class="support-loading" role="status">Loading assigned queries…</div>
+
+        <div id="support-workspace" hidden>
+          <section class="support-metrics" aria-label="Assigned query summary">
+            <article><span>Total assigned queries</span><strong id="metric-total">0</strong><small>Currently in your queue</small></article>
+            <article><span>New queries</span><strong id="metric-new">0</strong><small>Awaiting first review</small></article>
+            <article><span>In progress</span><strong id="metric-progress">0</strong><small>Being handled</small></article>
+            <article><span>Pending responses</span><strong id="metric-pending">0</strong><small>Candidate replied</small></article>
+            <article><span>Resolved queries</span><strong id="metric-resolved">0</strong><small>Marked complete</small></article>
+          </section>
+
+          <section id="queries" class="support-workspace" aria-label="Assigned queries and query details">
+            <section class="support-inbox" aria-labelledby="inbox-title">
+              <div class="support-inbox-heading"><div><p class="support-eyebrow">REQUEST QUEUE</p><h2 id="inbox-title">Assigned queries</h2></div><span id="support-result-count" aria-live="polite">0 queries</span></div>
+              <form id="support-filters" class="support-filters">
+                <label for="support-status-filter">Status</label>
+                <select id="support-status-filter" class="form-select"><option value="all">All assigned queries</option><option value="new">New</option><option value="in_progress">In progress</option><option value="pending">Pending response</option><option value="resolved">Resolved</option></select>
+                <label for="support-priority-filter">Priority</label>
+                <select id="support-priority-filter" class="form-select"><option value="">All priorities</option><option value="urgent">Urgent</option><option value="high">High</option><option value="normal">Normal</option><option value="low">Low</option></select>
+                <button class="btn support-filter-button" type="button" id="support-clear-filters">Clear filters</button>
+              </form>
+              <div class="support-table-wrap">
+                <table class="support-table">
+                  <thead><tr><th scope="col">Request</th><th scope="col">Candidate</th><th scope="col">Subject</th><th scope="col">Category</th><th scope="col">Priority</th><th scope="col">Submitted</th><th scope="col">Assigned</th><th scope="col">Status</th><th scope="col"><span class="visually-hidden">Action</span></th></tr></thead>
+                  <tbody id="support-request-list"><tr><td colspan="9" class="support-empty-list">Loading assigned queries…</td></tr></tbody>
+                </table>
+              </div>
+            </section>
+
+            <section id="support-detail" class="support-detail" aria-live="polite" aria-labelledby="support-detail-title">
+              <div class="support-empty-detail"><span class="material-symbols-outlined" aria-hidden="true">inbox</span><h2 id="support-detail-title">Select a query</h2><p>Open an assigned request to review candidate details and respond.</p></div>
+            </section>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="support-profile-dialog" class="support-profile-dialog" aria-labelledby="support-profile-title">
+    <div class="support-profile-heading"><div><p class="support-eyebrow">ACCOUNT</p><h2 id="support-profile-title">Team member profile</h2></div><button id="support-profile-close" class="support-icon-button" type="button" aria-label="Close profile"><span class="material-symbols-outlined" aria-hidden="true">close</span></button></div>
+    <dl><div><dt>Full name</dt><dd id="support-profile-name">—</dd></div><div><dt>Email address</dt><dd id="support-profile-email">—</dd></div><div><dt>Role</dt><dd id="support-profile-role">—</dd></div></dl>
+  </dialog>
+  <script src="../js/config.js"></script>
+  <script src="../js/portal-api.js"></script>
+  <script src="../js/support-dashboard.js"></script>
+</body>
+</html>

@@ -3,29 +3,41 @@ document.addEventListener('DOMContentLoaded', async () => {
   const container = document.getElementById('details-content');
   if (!container) return;
 
+  window.savedOpportunitiesReady = window.loadSavedOpportunities();
   try {
     await window.opportunitiesReady;
+    await window.savedOpportunitiesReady;
   } catch (error) {
-    container.textContent = error.message || 'Opportunities could not be loaded.';
+    renderOpportunityLoadError(container, error);
     return;
   }
 
   const id = new URLSearchParams(location.search).get('id');
-  const opp = opportunities.find(o => o.id === id);
+  const opp = opportunities.find(o => o.id === id)
+    || window.savedOpportunityRecords
+      .filter(entry => entry.opportunity_id === id)
+      .map(entry => window.mapOpportunityRecord(entry.opportunity))[0];
 
   if (!opp) {
     container.innerHTML = `<div class="empty-state"><div class="empty-icon"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></div><h3>Opportunity not found</h3><p><a href="opportunities.html" class="btn btn-primary">Browse All Opportunities</a></p></div>`;
     return;
   }
 
-  let recent = JSON.parse(localStorage.getItem('recentlyViewed') || '[]');
+  let recent = [];
+  try {
+    const storedRecent = JSON.parse(localStorage.getItem('recentlyViewed') || '[]');
+    if (Array.isArray(storedRecent)) recent = storedRecent;
+  } catch (error) {
+    console.warn('Recently viewed opportunities could not be read.', error);
+  }
   recent = [opp.id, ...recent.filter(i => i !== opp.id)].slice(0, 5);
   localStorage.setItem('recentlyViewed', JSON.stringify(recent));
 
   document.title = `${opp.title} – Youth Opportunity Portal`;
 
   const saved = getSavedIds().includes(opp.id);
-  const days = getDaysUntil(opp.closingDate);
+  const days = opp.closingDate ? getDaysUntil(opp.closingDate) : Number.POSITIVE_INFINITY;
+  const isOpenEnded = opp.deadlineStatus === 'no_fixed_date';
   const description = opp.fullDescription || opp.description || 'No full description has been provided.';
   const requirements = Array.isArray(opp.requirements) && opp.requirements.length ? opp.requirements : ['No requirements have been provided.'];
   const qualifications = Array.isArray(opp.qualifications) && opp.qualifications.length ? opp.qualifications : ['No required qualifications have been provided.'];
@@ -40,7 +52,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     ? `<a href="${escapeHTML(opp.sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHTML(opp.sourceUrl)}</a>`
     : 'No source link has been added yet.';
   const applicationLink = opp.applicationUrl && !opp.expired
-    ? `<a href="${escapeHTML(opp.applicationUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full">Apply on official website</a>`
+    ? `<a href="${escapeHTML(opp.applicationUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full">${escapeHTML(getListingActionLabel(opp))}</a>`
     : '<p class="application-unavailable">Application link not available. Check the source page before applying.</p>';
 
   const iconOrg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>`;
@@ -56,7 +68,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     <div class="details-header">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.5rem;flex-wrap:wrap">
         <span class="${getBadgeClass(opp.category)}">${getCategoryLabel(opp.category)}</span>
-        <button class="save-btn ${saved ? 'saved' : ''}" data-id="${opp.id}" onclick="toggleSave('${opp.id}')" aria-label="${saved ? 'Remove from saved' : 'Save opportunity'}" style="font-size:1.5rem">
+        <button class="save-btn ${saved ? 'saved' : ''}" data-id="${escapeHTML(opp.id)}" aria-label="${saved ? 'Remove from saved' : 'Save opportunity'}" style="font-size:1.5rem">
           ${iconStar}
         </button>
       </div>
@@ -65,7 +77,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         <span class="meta-item">${iconOrg} <strong>${escapeHTML(opp.organisation)}</strong></span>
         <span class="meta-item">${iconPin} ${escapeHTML(opp.location)}</span>
         <span class="meta-item">${iconUser} ${escapeHTML(opp.experienceLevel.charAt(0).toUpperCase() + opp.experienceLevel.slice(1))} level</span>
-        <span class="meta-item">${iconCal} Closing: ${formatDate(opp.closingDate)}</span>
+        <span class="meta-item">${iconCal} ${isOpenEnded ? 'No fixed closing date' : `Closing: ${formatDate(opp.closingDate)}`}</span>
       </div>
       <div class="details-status-row">
         ${verificationLabel}
@@ -76,6 +88,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     <div class="details-section">
       <h2>About This Opportunity</h2>
+        <p><strong>Listing type:</strong> ${escapeHTML(opp.listingTypeLabel)}</p>
       <p>${escapeHTML(description)}</p>
     </div>
 
@@ -110,9 +123,9 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     <div class="apply-box">
       <h2>Ready to Apply?</h2>
-      ${opp.stipend ? `<div class="stipend-badge">${iconMoney} ${opp.stipend}</div>` : ''}
-      <p>Application closes: <strong>${formatDate(opp.closingDate)}</strong> ${days >= 0 ? `(${days} days remaining)` : '(Closed)'}</p>
-      ${days >= 0 && !opp.expired ? applicationLink : `<p style="color:var(--danger);font-weight:700">This opportunity has closed. Check our <a href="opportunities.html">opportunities page</a> for current listings.</p>`}
+      ${opp.stipend ? `<div class="stipend-badge">${iconMoney} ${escapeHTML(opp.stipend)}</div>` : ''}
+      <p>Application closes: <strong>${isOpenEnded ? 'No fixed closing date' : formatDate(opp.closingDate)}</strong> ${Number.isFinite(days) && days >= 0 ? `(${days} days remaining)` : ''}</p>
+      ${(isOpenEnded || days >= 0) && !opp.expired ? applicationLink : `<p style="color:var(--danger);font-weight:700">This opportunity has closed. Check our <a href="opportunities.html">opportunities page</a> for current listings.</p>`}
       <p style="font-size:0.78rem;margin-top:0.75rem;color:var(--text-muted)">Always verify the opportunity on its official source before applying. Never pay a fee to apply.</p>
     </div>
 

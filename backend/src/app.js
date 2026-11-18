@@ -15,13 +15,24 @@ const { errorHandler, notFound } = require('../middleware/errorHandler');
 const app = express();
 app.disable('x-powered-by');
 
-const allowedOrigins = (process.env.FRONTEND_ORIGIN || 'http://127.0.0.1:5500,http://localhost:5500')
-  .split(',')
-  .map((origin) => origin.trim());
+const allowedOrigins = new Set([
+  'https://sinawo09.github.io',
+  'http://127.0.0.1:5500',
+  'http://localhost:5500',
+  'http://127.0.0.1:5501',
+  'http://localhost:5501',
+  'http://localhost:3000',
+  ...(process.env.FRONTEND_ORIGIN || '')
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean)
+]);
 
 app.use(helmet());
 app.use(cors({
-  origin: allowedOrigins,
+  origin(origin, callback) {
+    callback(null, !origin || allowedOrigins.has(origin));
+  },
   methods: ['GET', 'POST', 'PATCH', 'DELETE'],
   allowedHeaders: ['Content-Type', 'Authorization']
 }));
@@ -40,13 +51,15 @@ const authLimit = (message, options = {}) => rateLimit({
 
 app.post('/api/auth/register', authLimit('Too many registration attempts. Try again later.'));
 app.post('/api/auth/login', authLimit('Too many failed login attempts. Try again later.', { skipSuccessfulRequests: true }));
+app.post('/api/auth/verify-email', authLimit('Too many verification attempts. Try again later.'));
+app.post('/api/auth/resend-verification', authLimit('Too many verification email requests. Try again later.'));
 
 app.get('/api/health', (req, res) => {
   res.json({ success: true, data: { status: 'ok' } });
 });
 
 app.get('/api/public-config', (req, res) => {
-  return res.json({ success: true, data: { database: 'sqlite' } });
+  return res.json({ success: true, data: { database: 'mysql' } });
 });
 
 app.use('/api/auth', authRoutes);

@@ -1,11 +1,20 @@
 (function () {
-  const API_BASE = `${window.YOP_API_BASE_URL || 'http://localhost:5000'}/api`;
-  const SESSION_KEY = 'yopSqliteAuthSession';
+  const API_BASE = typeof window.API_BASE_URL === 'string' && window.API_BASE_URL.trim()
+    ? window.API_BASE_URL.trim().replace(/\/+$/, '')
+    : null;
+  const SESSION_KEY = 'yopAuthSession';
+  const LEGACY_SESSION_KEY = 'yopSqliteAuthSession';
   let refreshPromise = null;
 
   function getSession() {
     try {
-      return JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null');
+      const current = sessionStorage.getItem(SESSION_KEY);
+      if (current) return JSON.parse(current);
+      const legacy = sessionStorage.getItem(LEGACY_SESSION_KEY);
+      if (!legacy) return null;
+      sessionStorage.setItem(SESSION_KEY, legacy);
+      sessionStorage.removeItem(LEGACY_SESSION_KEY);
+      return JSON.parse(legacy);
     } catch {
       return null;
     }
@@ -17,11 +26,13 @@
       && typeof session.refresh_token === 'string'
       && session.refresh_token.length >= 20) {
       sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+      sessionStorage.removeItem(LEGACY_SESSION_KEY);
     }
   }
 
   function clearSession() {
     sessionStorage.removeItem(SESSION_KEY);
+    sessionStorage.removeItem(LEGACY_SESSION_KEY);
   }
 
   function expiredSessionError() {
@@ -54,6 +65,11 @@
   }
 
   async function request(path, options = {}, mayRefresh = true) {
+    if (!API_BASE) {
+      const error = new Error('The production API is not configured. Deploy the backend, then set window.YOP_API_BASE_URL to its HTTPS base URL before loading portal-api.js.');
+      error.code = 'API_NOT_CONFIGURED';
+      throw error;
+    }
     const session = getSession();
     const headers = new Headers(options.headers || {});
     if (options.body && !headers.has('Content-Type')) headers.set('Content-Type', 'application/json');
@@ -85,7 +101,11 @@
     if (!response.ok) {
       const details = payload.error?.details || [];
       const message = details.length
-        ? details.map((item) => `${item.field}: ${item.message}`).join(' ')
+        ? details.map((item) => typeof item === 'string'
+          ? item
+          : item.field ? `${item.field}: ${item.message}` : item.message || '')
+          .filter(Boolean)
+          .join(' ')
         : payload.error?.message || `The API request failed with HTTP ${response.status}.`;
       const error = new Error(message);
       error.status = response.status;

@@ -29,6 +29,7 @@
       <p class="admin-sidebar-label">ADMINISTRATION</p>
       <a class="admin-side-link is-current" href="dashboard.html" aria-current="page"><span class="material-symbols-outlined" aria-hidden="true">space_dashboard</span><span>Overview</span></a>
       <a class="admin-side-link" href="opportunities.html"><span class="material-symbols-outlined" aria-hidden="true">work_outline</span><span>Opportunities</span></a>
+      <a class="admin-side-link" href="../staff/dashboard.html"><span class="material-symbols-outlined" aria-hidden="true">support_agent</span><span>Support queue</span></a>
       <a class="admin-side-link" href="#recent-users"><span class="material-symbols-outlined" aria-hidden="true">group</span><span>Recent users</span></a>
       <a class="admin-side-link" href="#recent-requests"><span class="material-symbols-outlined" aria-hidden="true">support_agent</span><span>Requests</span></a>
       <div class="admin-sidebar-bottom"><span class="material-symbols-outlined" aria-hidden="true">verified_user</span><span>Administrator access is role-verified.</span></div>
@@ -46,14 +47,14 @@
         <section class="admin-metrics row g-3" aria-label="Portal summary">
           <article class="col-6 col-xl-3"><div class="admin-metric"><div class="admin-metric-top"><span>Youth users</span><span class="material-symbols-outlined" aria-hidden="true">groups</span></div><strong id="metric-youth">—</strong><small>Registered accounts</small></div></article>
           <article class="col-6 col-xl-3"><div class="admin-metric"><div class="admin-metric-top"><span>Published</span><span class="material-symbols-outlined" aria-hidden="true">campaign</span></div><strong id="metric-published">—</strong><small>Live opportunities</small></div></article>
-          <article class="col-6 col-xl-3"><div class="admin-metric"><div class="admin-metric-top"><span>Awaiting review</span><span class="material-symbols-outlined" aria-hidden="true">pending_actions</span></div><strong id="metric-pending">—</strong><small>Unpublished opportunities</small></div></article>
+          <article class="col-6 col-xl-3"><div class="admin-metric"><div class="admin-metric-top"><span>Awaiting verification</span><span class="material-symbols-outlined" aria-hidden="true">pending_actions</span></div><strong id="metric-pending">—</strong><small>Submitted for source review</small></div></article>
           <article class="col-6 col-xl-3"><div class="admin-metric"><div class="admin-metric-top"><span>Service activity</span><span class="material-symbols-outlined" aria-hidden="true">support_agent</span></div><strong id="metric-activity">—</strong><small><span id="metric-applications">—</span> applications · <span id="metric-requests">—</span> requests</small></div></article>
         </section>
 
         <div class="row g-3 admin-data-row">
           <section class="col-xl-7" id="recent-users" aria-labelledby="recent-users-title">
             <div class="admin-panel h-100">
-              <div class="admin-panel-heading"><div><p class="admin-eyebrow">NEW ACCOUNTS</p><h2 id="recent-users-title">Recent registrations</h2></div><span class="material-symbols-outlined" aria-hidden="true">person_add</span></div>
+              <div class="admin-panel-heading"><div><p class="admin-eyebrow">NEW ACCOUNTS</p><h2 id="recent-users-title">Recent registrations</h2><small>Account roles are read-only.</small></div><span class="material-symbols-outlined" aria-hidden="true">person_add</span></div>
               <div class="table-responsive">
                 <table class="table admin-table align-middle mb-0">
                   <thead><tr><th scope="col">User</th><th scope="col">Province</th><th scope="col">Role</th><th scope="col">Joined</th></tr></thead>
@@ -75,8 +76,8 @@
             <div class="admin-panel-heading"><div><p class="admin-eyebrow">USER SUPPORT</p><h2 id="recent-requests-title">Recent requests</h2></div><span class="material-symbols-outlined" aria-hidden="true">support_agent</span></div>
             <div class="table-responsive">
               <table class="table admin-table admin-requests-table align-middle mb-0">
-                <thead><tr><th scope="col">Request</th><th scope="col">Submitted by</th><th scope="col">Category</th><th scope="col">Submitted</th><th scope="col">Review status</th></tr></thead>
-                <tbody id="recent-requests-body"><tr><td colspan="5" class="text-center">Loading requests…</td></tr></tbody>
+                <thead><tr><th scope="col">Request</th><th scope="col">Submitted by</th><th scope="col">Category</th><th scope="col">Submitted</th><th scope="col">Assigned to</th><th scope="col">Status</th></tr></thead>
+                <tbody id="recent-requests-body"><tr><td colspan="6" class="text-center">Loading requests…</td></tr></tbody>
               </table>
             </div>
           </div>
@@ -85,6 +86,7 @@
     </main>
   </div>
 
+  <script src="../js/config.js"></script>
   <script src="../js/portal-api.js"></script>
   <script src="../js/admin.js"></script>
 </body>
