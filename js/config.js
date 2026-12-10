@@ -1,4 +1,4 @@
-window.YOP_API_BASE_URL = window.YOP_API_BASE_URL || '';
+window.YOP_API_BASE_URL = window.YOP_API_BASE_URL || 'https://youth-opportunity-5.onrender.com';
 
 (function () {
 	const configuredBase = typeof window.YOP_API_BASE_URL === 'string'

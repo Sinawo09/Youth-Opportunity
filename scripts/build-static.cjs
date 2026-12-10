@@ -43,7 +43,7 @@ const configPath = path.join(outputDirectory, 'js', 'config.js');
 const config = fs.readFileSync(configPath, 'utf8');
 const apiBase = normalizeApiBase(process.env.YOP_API_BASE_URL || '');
 const configWithApiBase = config.replace(
-  /^window\.YOP_API_BASE_URL = window\.YOP_API_BASE_URL \|\| '';$/m,
+  /^window\.YOP_API_BASE_URL = window\.YOP_API_BASE_URL \|\|.*;$/m,
   `window.YOP_API_BASE_URL = window.YOP_API_BASE_URL || ${JSON.stringify(apiBase)};`
 );
 
