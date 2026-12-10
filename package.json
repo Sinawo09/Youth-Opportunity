@@ -2,6 +2,7 @@
   "name": "youth-opportunity-skills-portal",
   "private": true,
   "scripts": {
+    "build:render": "node scripts/build-static.cjs",
     "dev": "npm --prefix backend run dev",
     "test": "npm --prefix backend test"
   }

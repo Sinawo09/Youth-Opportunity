@@ -126,6 +126,7 @@ async function register(req, res) {
         email: user.email,
         user: safeUser(user),
         session,
+        email_verification_required: false,
         message: 'Account created. You can sign in immediately.'
       }
     });

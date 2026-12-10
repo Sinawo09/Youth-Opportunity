@@ -12,9 +12,15 @@ A mobile-first web portal that aggregates South African youth opportunities — 
 
 > Do not publish or commit API keys, passwords, tokens, or private environment variables.
 
-### Backend deployment
+### Render deployment
 
-GitHub Pages does not host the API. Deploy the Node API to Render and provision a MySQL database. Configure `MYSQL_URL` or `MYSQL_HOST`, `MYSQL_PORT`, `MYSQL_USER`, `MYSQL_PASSWORD`, and `MYSQL_DATABASE` as private environment values. After Render deploys, set `window.YOP_API_BASE_URL` in [js/config.js](./js/config.js) to the API's HTTPS base URL (without `/api`) and publish the frontend changes to GitHub Pages. Configure `FRONTEND_ORIGIN` to allow the deployed frontend origin. Until this is done, remote sign-in and database features remain unavailable.
+The root [render.yaml](./render.yaml) Blueprint deploys the static frontend and Node API. The API requires an external MySQL database; Render does not provide managed MySQL. Create a TLS-enabled MySQL database with a provider that allows connections from Render, then connect this repository in Render and apply the Blueprint.
+
+Before the API can start, set `MYSQL_URL` in the API service's private environment. Set `MYSQL_SSL=true` for a TLS-enabled database (the Blueprint enables it by default). After the first deploy, set `FRONTEND_ORIGIN` to the exact HTTPS origin shown for the static site, with no trailing slash. Save the API service's environment change and redeploy it. The frontend build receives the API hostname automatically from the Blueprint.
+
+To enable account email verification, configure `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, and `SMTP_FROM` on the API service; set both `SMTP_USER` and `SMTP_PASS` if the relay requires authentication. Set `FRONTEND_URL` to the static site's HTTPS URL so verification links return to the deployed site. Never commit database or SMTP credentials.
+
+The API initializes its MySQL schema at startup. Existing SQLite records are not imported, and no sample opportunities are seeded. After deployment, verify `https://<api-host>/api/health` and the public frontend URL.
 
 ---
 

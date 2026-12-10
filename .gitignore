@@ -9,6 +9,7 @@ Thumbs.db
 *.tmp
 *.swp
 node_modules/
+dist/
 
 # Optional local environment files
 .env

@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: youth-opportunity-portal-api
+    runtime: node
+    rootDir: backend
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MYSQL_URL
+        sync: false
+      - key: MYSQL_SSL
+        value: "true"
+      - key: FRONTEND_ORIGIN
+        sync: false
+
+  - type: web
+    name: youth-opportunity-skills-portal
+    runtime: static
+    buildCommand: npm run build:render
+    staticPublishPath: dist
+    envVars:
+      - key: YOP_API_BASE_URL
+        fromService:
+          type: web
+          name: youth-opportunity-portal-api
+          envVarKey: RENDER_EXTERNAL_HOSTNAME

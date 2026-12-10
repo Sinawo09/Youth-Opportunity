@@ -1,3 +1,4 @@
+
 const { db, newId, now } = require('../db/database');
 
 function applicationRow(row) {
@@ -20,31 +21,73 @@ async function createApplication(req, res) {
     SELECT id FROM opportunities WHERE id = ? AND publication_status = 'published'
       AND verification_status = 'verified'
       AND (deadline_status = 'no_fixed_date'
-        OR (deadline_status = 'confirmed' AND DATE(application_deadline) >= DATE(NOW())))
+        OR (deadline_status = 'confirmed' AND DATE(application_deadline) >= DATE(CURRENT_TIMESTAMP)))
   `).get(req.body.opportunity_id);
+
   if (!opportunity) {
-    return res.status(404).json({ success: false, error: { code: 'NOT_FOUND', message: 'Published opportunity was not found.' } });
+    return res.status(404).json({
+      success: false,
+      error: {
+        code: 'NOT_FOUND',
+        message: 'Published opportunity was not found.'
+      }
+    });
   }
-  const application = { id: newId(), user_id: req.user.id, opportunity_id: opportunity.id, status: 'submitted', created_at: now() };
+
+  const application = {
+    id: newId(),
+    user_id: req.user.id,
+    opportunity_id: opportunity.id,
+    status: 'submitted',
+    created_at: now()
+  };
+
   try {
-    await db.prepare('INSERT INTO applications (id, user_id, opportunity_id, status, created_at) VALUES (@id, @user_id, @opportunity_id, @status, @created_at)').run(application);
+    await db.prepare(`
+      INSERT INTO applications
+      (id, user_id, opportunity_id, status, created_at)
+      VALUES (@id, @user_id, @opportunity_id, @status, @created_at)
+    `).run(application);
   } catch (error) {
-    if (error.code === 'SQLITE_CONSTRAINT_UNIQUE' || error.code === 'ER_DUP_ENTRY') {
-      return res.status(409).json({ success: false, error: { code: 'ALREADY_APPLIED', message: 'You have already applied to this opportunity.' } });
+    if (
+      error.code === 'SQLITE_CONSTRAINT_UNIQUE' ||
+      error.code === 'ER_DUP_ENTRY'
+    ) {
+      return res.status(409).json({
+        success: false,
+        error: {
+          code: 'ALREADY_APPLIED',
+          message: 'You have already applied to this opportunity.'
+        }
+      });
     }
     throw error;
   }
-  return res.status(201).json({ success: true, data: { application } });
+
+  return res.status(201).json({
+    success: true,
+    data: { application }
+  });
 }
 
 async function listMyApplications(req, res) {
   const rows = await db.prepare(`
     SELECT applications.*, opportunities.title, opportunities.organisation, opportunities.application_deadline
-    FROM applications JOIN opportunities ON opportunities.id = applications.opportunity_id
-    WHERE applications.user_id = ? ORDER BY applications.created_at DESC
+    FROM applications
+    JOIN opportunities ON opportunities.id = applications.opportunity_id
+    WHERE applications.user_id = ?
+    ORDER BY applications.created_at DESC
   `).all(req.user.id);
+
   const applications = rows.map(applicationRow);
-  return res.json({ success: true, data: { applications, total: applications.length } });
+
+  return res.json({
+    success: true,
+    data: {
+      applications,
+      total: applications.length
+    }
+  });
 }
 
 async function withdrawApplication(req, res) {
@@ -52,29 +95,72 @@ async function withdrawApplication(req, res) {
     UPDATE applications SET status = 'withdrawn'
     WHERE id = ? AND user_id = ? AND status = 'submitted'
   `).run(req.params.id, req.user.id);
+
   if (!result.changes) {
-    return res.status(404).json({ success: false, error: { code: 'NOT_FOUND', message: 'Application was not found or cannot be withdrawn.' } });
+    return res.status(404).json({
+      success: false,
+      error: {
+        code: 'NOT_FOUND',
+        message: 'Application was not found or cannot be withdrawn.'
+      }
+    });
   }
-  const application = await db.prepare('SELECT * FROM applications WHERE id = ?').get(req.params.id);
+
+  const application = await db.prepare(
+    'SELECT * FROM applications WHERE id = ?'
+  ).get(req.params.id);
+
   return res.json({ success: true, data: { application } });
 }
 
 async function reviewApplication(req, res) {
-  const result = await db.prepare('UPDATE applications SET status = ? WHERE id = ?').run(req.body.status, req.params.id);
+  const result = await db.prepare(
+    'UPDATE applications SET status = ? WHERE id = ?'
+  ).run(req.body.status, req.params.id);
+
   if (!result.changes) {
-    return res.status(404).json({ success: false, error: { code: 'NOT_FOUND', message: 'Application was not found.' } });
+    return res.status(404).json({
+      success: false,
+      error: {
+        code: 'NOT_FOUND',
+        message: 'Application was not found.'
+      }
+    });
   }
-  const application = await db.prepare('SELECT * FROM applications WHERE id = ?').get(req.params.id);
+
+  const application = await db.prepare(
+    'SELECT * FROM applications WHERE id = ?'
+  ).get(req.params.id);
+
   return res.json({ success: true, data: { application } });
 }
 
 async function deleteApplication(req, res) {
-  const result = await db.prepare('DELETE FROM applications WHERE id = ? AND (user_id = ? OR ? = \'admin\')')
-    .run(req.params.id, req.user.id, req.user.role);
+  const result = await db.prepare(`
+    DELETE FROM applications
+    WHERE id = ? AND (user_id = ? OR ? = 'admin')
+  `).run(req.params.id, req.user.id, req.user.role);
+
   if (!result.changes) {
-    return res.status(404).json({ success: false, error: { code: 'NOT_FOUND', message: 'Application was not found.' } });
+    return res.status(404).json({
+      success: false,
+      error: {
+        code: 'NOT_FOUND',
+        message: 'Application was not found.'
+      }
+    });
   }
-  return res.json({ success: true, data: { message: 'Application deleted.' } });
+
+  return res.json({
+    success: true,
+    data: { message: 'Application deleted.' }
+  });
 }
 
-module.exports = { createApplication, deleteApplication, listMyApplications, reviewApplication, withdrawApplication };
+module.exports = {
+  createApplication,
+  deleteApplication,
+  listMyApplications,
+  reviewApplication,
+  withdrawApplication
+};
