@@ -107,15 +107,16 @@ async function withdrawApplication(req, res) {
   }
 
   const application = await db.prepare(
-    'SELECT * FROM applications WHERE id = ?'
-  ).get(req.params.id);
+    'SELECT * FROM applications WHERE id = ? AND user_id = ?'
+  ).get(req.params.id, req.user.id);
 
   return res.json({ success: true, data: { application } });
 }
 
 async function reviewApplication(req, res) {
   const result = await db.prepare(
-    'UPDATE applications SET status = ? WHERE id = ?'
+    `UPDATE applications SET status = ?
+     WHERE id = ? AND status IN ('submitted', 'reviewing')`
   ).run(req.body.status, req.params.id);
 
   if (!result.changes) {

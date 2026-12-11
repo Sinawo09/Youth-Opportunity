@@ -16,6 +16,7 @@ async function attachUser(req, token) {
     WHERE sessions.access_token_hash = ? AND sessions.access_expires_at > ?
   `).get(hashToken(token), Date.now());
   if (!row || (row.role === 'staff' && !isSupportTeamEmail(row.email))) return false;
+  if (row.role === 'youth' && !row.email_verified) return false;
   req.user = row;
   req.sessionId = row.session_id;
   return true;

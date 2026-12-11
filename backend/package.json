@@ -4,6 +4,9 @@
   "private": true,
   "description": "Express and MySQL API for the Youth Opportunity & Skills Portal",
   "main": "server.js",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "start": "node server.js",
     "dev": "node scripts/dev.js",

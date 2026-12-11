@@ -2,6 +2,7 @@ const { randomBytes, scrypt: scryptCallback, timingSafeEqual } = require('node:c
 const { promisify } = require('node:util');
 const { db, hashToken, newId, now, transaction } = require('../db/database');
 const { isSupportTeamEmail } = require('../middleware/auth');
+const emailService = require('../services/emailService');
 
 const scrypt = promisify(scryptCallback);
 const ACCESS_TOKEN_TTL = 15 * 60 * 1000;
@@ -16,7 +17,7 @@ function safeUser(user) {
     province: user.province,
     role: user.role,
     email_verified: Boolean(user.email_verified),
-    email_verification_required: false,
+    email_verification_required: user.role === 'youth' && !user.email_verified,
     created_at: user.created_at
   };
 }
@@ -62,20 +63,25 @@ function verificationUrl(token) {
 
 async function createVerificationToken(userId) {
   const token = randomBytes(32).toString('base64url');
-  const upsert = process.env.NODE_ENV === 'test'
-    ? `ON CONFLICT(user_id) DO UPDATE SET
-      token_hash = excluded.token_hash,
-      expires_at = excluded.expires_at,
-      created_at = excluded.created_at`
-    : `ON DUPLICATE KEY UPDATE
-      token_hash = VALUES(token_hash),
-      expires_at = VALUES(expires_at),
-      created_at = VALUES(created_at)`;
-  await db.prepare(`
-    INSERT INTO email_verification_tokens (id, user_id, token_hash, expires_at, created_at)
-    VALUES (?, ?, ?, ?, ?)
-    ${upsert}
-  `).run(newId(), userId, hashToken(token), Date.now() + VERIFICATION_TOKEN_TTL, now());
+  const timestamp = now();
+  const expiresAt = Date.now() + VERIFICATION_TOKEN_TTL;
+  await transaction(async () => {
+    const existing = await db.prepare(
+      'SELECT id FROM email_verification_tokens WHERE user_id = ?'
+    ).get(userId);
+    if (existing) {
+      await db.prepare(`
+        UPDATE email_verification_tokens
+        SET token_hash = ?, expires_at = ?, created_at = ?
+        WHERE user_id = ?
+      `).run(hashToken(token), expiresAt, timestamp, userId);
+    } else {
+      await db.prepare(`
+        INSERT INTO email_verification_tokens (id, user_id, token_hash, expires_at, created_at)
+        VALUES (?, ?, ?, ?, ?)
+      `).run(newId(), userId, hashToken(token), expiresAt, timestamp);
+    }
+  });
   return token;
 }
 
@@ -108,7 +114,7 @@ async function register(req, res) {
     password_hash: password.hash,
     province: req.body.province.trim(),
     role: 'youth',
-    email_verified: 1,
+    email_verified: 0,
     created_at: now()
   };
 
@@ -119,17 +125,6 @@ async function register(req, res) {
         VALUES (@id, @full_name, @email, @password_salt, @password_hash, @province, @role, @email_verified, @created_at)
       `).run(user);
     });
-    const session = await issueSession(user.id);
-    return res.status(201).json({
-      success: true,
-      data: {
-        email: user.email,
-        user: safeUser(user),
-        session,
-        email_verification_required: false,
-        message: 'Account created. You can sign in immediately.'
-      }
-    });
   } catch (error) {
     if (error.code === 'SQLITE_CONSTRAINT_UNIQUE' || error.code === 'ER_DUP_ENTRY') {
       return res.status(409).json({
@@ -139,12 +134,38 @@ async function register(req, res) {
     }
     throw error;
   }
+
+  try {
+    await sendVerification(user);
+  } catch (error) {
+    console.error(`Could not send verification email to ${user.email}: ${error.message}`);
+    return emailDeliveryFailed(res);
+  }
+
+  return res.status(201).json({
+    success: true,
+    data: {
+      email: user.email,
+      user: safeUser(user),
+      email_verification_required: true,
+      message: 'Account created. Check your email for a verification link before signing in.'
+    }
+  });
 }
 
 async function login(req, res) {
   const user = await db.prepare('SELECT * FROM profiles WHERE LOWER(email) = LOWER(?)').get(req.body.email.trim());
   if (!user || !await passwordMatches(req.body.password, user.password_salt, user.password_hash)) return unauthorized(res);
   if (user.role === 'staff' && !isSupportTeamEmail(user.email)) return unauthorized(res);
+  if (user.role === 'youth' && !user.email_verified) {
+    return res.status(403).json({
+      success: false,
+      error: {
+        code: 'EMAIL_VERIFICATION_REQUIRED',
+        message: 'Verify your email address before signing in.'
+      }
+    });
+  }
   return res.json({ success: true, data: { user: safeUser(user), session: await issueSession(user.id) } });
 }
 
@@ -191,6 +212,15 @@ async function refresh(req, res) {
     WHERE sessions.refresh_token_hash = ? AND sessions.refresh_expires_at > ?
   `).get(hashToken(req.body.refresh_token), Date.now());
   if (!row || (row.role === 'staff' && !isSupportTeamEmail(row.email))) return unauthorized(res);
+  if (row.role === 'youth' && !row.email_verified) {
+    return res.status(403).json({
+      success: false,
+      error: {
+        code: 'EMAIL_VERIFICATION_REQUIRED',
+        message: 'Verify your email address before continuing.'
+      }
+    });
+  }
 
   const accessToken = randomBytes(32).toString('base64url');
   const refreshToken = randomBytes(32).toString('base64url');

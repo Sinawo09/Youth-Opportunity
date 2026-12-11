@@ -22,9 +22,15 @@ The MySQL schema in `db/schema.mysql.sql` is initialized when the API starts. Th
 
 The public endpoint returns only verified, published listings with a confirmed future closing date or an explicitly confirmed no-fixed-date setting. Existing SQLite accounts and opportunities are not imported automatically; users and administrators must be provisioned in MySQL, and existing password hashes are not imported by the application.
 
-## GitHub Pages deployment
+## Deployment
 
-GitHub Pages serves only the static frontend; it does not host this Express API or its database. Deploy the API as a Render web service and configure `MYSQL_URL` or the five `MYSQL_*` connection values, plus any required SMTP values, as private environment variables. After the service deploys, set `window.YOP_API_BASE_URL` in the root `js/config.js` to the service's HTTPS base URL (without `/api`) and publish that frontend change. `https://sinawo09.github.io` is allowed by the CORS policy; additional origins can be configured through `FRONTEND_ORIGIN`. The frontend deliberately does not fall back to `localhost` on a public origin. Until the API deploys and its URL is added to `js/config.js`, database-backed features cannot work on GitHub Pages.
+The existing architecture is a static frontend plus a separate Express/MySQL API. Render is the recommended deployment platform because the repository's `render.yaml` provisions both services: the API web service uses `backend/` and the static service runs `npm run build:render`.
+
+Configure `MYSQL_URL` or the five `MYSQL_*` connection values, plus the required SMTP values, as private environment variables on the API service. Set `FRONTEND_ORIGIN` to the exact frontend origin(s), separated by commas. `https://sinawo09.github.io` is allowed by the CORS policy by default.
+
+The static build reads `YOP_API_BASE_URL` and injects it into `dist/js/config.js`. On Render, `render.yaml` obtains the API hostname from the API service. For Vercel, deploy only the static frontend using the root `vercel.json`, set `YOP_API_BASE_URL` to the separate Render API HTTPS base URL, and set `FRONTEND_ORIGIN` on the API service to the Vercel frontend origin. Do not configure Vercel to run `backend/server.js` as a standard Node entrypoint; the backend remains a separate API service.
+
+The frontend deliberately does not fall back to `localhost` on a public origin. Until the API URL is configured in the static build environment, database-backed features cannot work on a deployed frontend.
 
 ## First administrator
 

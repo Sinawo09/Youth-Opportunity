@@ -6,12 +6,18 @@ const assert = require('node:assert/strict');
 const { randomUUID } = require('node:crypto');
 const { after, before, test } = require('node:test');
 const { db, setRoleAsOperator } = require('../db/database');
+const emailService = require('../services/emailService');
 const app = require('../src/app');
 app.set('trust proxy', 'loopback');
 
 let server;
 let baseUrl;
 let registrationAddress = 1;
+let sentVerificationUrl;
+
+emailService.sendVerificationEmail = async ({ verificationUrl }) => {
+  sentVerificationUrl = verificationUrl;
+};
 
 before(async () => {
   server = app.listen(0);
@@ -19,7 +25,7 @@ before(async () => {
   baseUrl = `http://127.0.0.1:${server.address().port}`;
 });
 
-test('new users can register and log in without email verification', async () => {
+test('new users must verify email before signing in', async () => {
   const email = `no-verify-${Date.now()}@example.test`;
   const created = await request('/api/auth/register', {
     method: 'POST',
@@ -31,6 +37,23 @@ test('new users can register and log in without email verification', async () =>
     })
   });
   assert.equal(created.response.status, 201);
+  assert.equal(created.payload.data.email_verification_required, true);
+  assert.equal(created.payload.data.user.email_verified, false);
+  assert.equal(created.payload.data.session, undefined);
+
+  const blockedLogin = await request('/api/auth/login', {
+    method: 'POST',
+    body: JSON.stringify({ email, password: 'a-unique-password' })
+  });
+  assert.equal(blockedLogin.response.status, 403);
+  assert.equal(blockedLogin.payload.error.code, 'EMAIL_VERIFICATION_REQUIRED');
+
+  const verificationToken = new URL(sentVerificationUrl).searchParams.get('verify');
+  const verification = await request('/api/auth/verify-email', {
+    method: 'POST',
+    body: JSON.stringify({ token: verificationToken })
+  });
+  assert.equal(verification.response.status, 200);
 
   const login = await request('/api/auth/login', {
     method: 'POST',
@@ -64,6 +87,14 @@ async function register(email) {
     }),
     headers: { 'X-Forwarded-For': `198.51.100.${registrationAddress++}` }
   });
+  if (created.response.status !== 201) return created;
+  db.prepare('UPDATE profiles SET email_verified = 1 WHERE email = ?').run(email);
+  const login = await request('/api/auth/login', {
+    method: 'POST',
+    body: JSON.stringify({ email, password: 'a-unique-password' })
+  });
+  const session = login.payload.data.session;
+  created.payload.data.session = session;
   return created;
 }
 
@@ -211,16 +242,16 @@ test('registration, login, password hashing, refresh rotation, and logout', asyn
   assert.equal(revoked.response.status, 401);
 });
 
-test('new accounts can use the portal without email verification', async () => {
+test('verified accounts can use the portal', async () => {
   const email = `no-confirmation-${Date.now()}@example.test`;
   const created = await request('/api/auth/register', {
     method: 'POST',
     body: JSON.stringify({ full_name: 'Immediate Access User', email, password: 'a-unique-password', province: 'Gauteng' })
   });
   assert.equal(created.response.status, 201);
-  assert.equal(created.payload.data.email_verification_required, false);
-  assert.ok(created.payload.data.session.access_token);
-  assert.equal(db.prepare('SELECT email_verified FROM profiles WHERE email = ?').get(email).email_verified, 1);
+  assert.equal(created.payload.data.email_verification_required, true);
+  assert.equal(created.payload.data.session, undefined);
+  db.prepare('UPDATE profiles SET email_verified = 1 WHERE email = ?').run(email);
 
   const login = await request('/api/auth/login', {
     method: 'POST', body: JSON.stringify({ email, password: 'a-unique-password' })
@@ -230,7 +261,7 @@ test('new accounts can use the portal without email verification', async () => {
   assert.equal(currentUser.response.status, 200);
 });
 
-test('email verification state does not block youth or support roles', async () => {
+test('email verification blocks youth but not support roles', async () => {
   const youth = await register(`unverified-youth-${Date.now()}@example.test`);
   db.prepare('UPDATE profiles SET email_verified = 0 WHERE id = ?').run(youth.payload.data.user.id);
 
@@ -238,16 +269,8 @@ test('email verification state does not block youth or support roles', async () 
     method: 'POST',
     body: JSON.stringify({ email: youth.payload.data.user.email, password: 'a-unique-password' })
   });
-  assert.equal(youthLogin.response.status, 200);
-  const protectedYouthProfile = await request('/api/auth/me', { token: youthLogin.payload.data.session.access_token });
-  assert.equal(protectedYouthProfile.response.status, 200);
-  const protectedYouthRequests = await request('/api/requests/mine', { token: youthLogin.payload.data.session.access_token });
-  assert.equal(protectedYouthRequests.response.status, 200);
-  const youthRefresh = await request('/api/auth/refresh', {
-    method: 'POST',
-    body: JSON.stringify({ refresh_token: youthLogin.payload.data.session.refresh_token })
-  });
-  assert.equal(youthRefresh.response.status, 200);
+  assert.equal(youthLogin.response.status, 403);
+  assert.equal(youthLogin.payload.error.code, 'EMAIL_VERIFICATION_REQUIRED');
 
   const staff = await register(`unverified-staff-${Date.now()}@example.test`);
   const staffEmail = `unverified-staff-${Date.now()}@teammember.co.za`;
@@ -383,6 +406,43 @@ test('requests, saved opportunities, and applications enforce ownership and uniq
     body: JSON.stringify({ opportunity_id: opportunity.id })
   });
   assert.equal(duplicateApplication.response.status, 409);
+  const reviewedApplication = await request(`/api/applications/${application.payload.data.application.id}/review`, {
+    method: 'PATCH', token: opportunityAdmin.payload.data.session.access_token,
+    body: JSON.stringify({ status: 'reviewing' })
+  });
+  assert.equal(reviewedApplication.response.status, 200);
+  assert.equal(reviewedApplication.payload.data.application.status, 'reviewing');
+  const deletedReviewedApplication = await request(`/api/applications/${application.payload.data.application.id}`, {
+    method: 'DELETE', token: ownerToken
+  });
+  assert.equal(deletedReviewedApplication.response.status, 200);
+
+  const reapplied = await request('/api/applications', {
+    method: 'POST', token: ownerToken,
+    body: JSON.stringify({ opportunity_id: opportunity.id })
+  });
+  assert.equal(reapplied.response.status, 201);
+  const withdrawnApplication = await request(`/api/applications/${reapplied.payload.data.application.id}`, {
+    method: 'PATCH', token: ownerToken,
+    body: JSON.stringify({ status: 'withdrawn' })
+  });
+  assert.equal(withdrawnApplication.response.status, 200);
+  assert.equal(withdrawnApplication.payload.data.application.status, 'withdrawn');
+  const forbiddenReviewOfWithdrawn = await request(`/api/applications/${reapplied.payload.data.application.id}/review`, {
+    method: 'PATCH', token: opportunityAdmin.payload.data.session.access_token,
+    body: JSON.stringify({ status: 'accepted' })
+  });
+  assert.equal(forbiddenReviewOfWithdrawn.response.status, 404);
+  const deletedWithdrawnApplication = await request(`/api/applications/${reapplied.payload.data.application.id}`, {
+    method: 'DELETE', token: ownerToken
+  });
+  assert.equal(deletedWithdrawnApplication.response.status, 200);
+
+  const finalApplication = await request('/api/applications', {
+    method: 'POST', token: ownerToken,
+    body: JSON.stringify({ opportunity_id: opportunity.id })
+  });
+  assert.equal(finalApplication.response.status, 201);
   const applications = await request('/api/applications/me', { token: ownerToken });
   assert.equal(applications.payload.data.applications[0].opportunities.title, opportunity.title);
 

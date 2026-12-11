@@ -3,6 +3,13 @@ const path = require('node:path');
 
 const projectRoot = path.resolve(__dirname, '..');
 const outputDirectory = path.join(projectRoot, 'dist');
+const requiredDirectories = ['admin', 'staff', 'css', 'images', 'js', 'data'];
+
+function requireSource(pathToSource, description) {
+  if (!fs.existsSync(pathToSource)) {
+    throw new Error(`Missing ${description}: ${pathToSource}`);
+  }
+}
 
 function normalizeApiBase(value) {
   const configuredValue = value.trim();
@@ -26,20 +33,26 @@ function normalizeApiBase(value) {
 fs.rmSync(outputDirectory, { recursive: true, force: true });
 fs.mkdirSync(outputDirectory, { recursive: true });
 
-for (const entry of fs.readdirSync(projectRoot, { withFileTypes: true })) {
+const rootEntries = fs.readdirSync(projectRoot, { withFileTypes: true });
+const htmlEntries = rootEntries.filter((entry) => entry.isFile() && entry.name.endsWith('.html'));
+if (!htmlEntries.length) {
+  throw new Error(`No HTML files found in ${projectRoot}.`);
+}
+
+for (const entry of htmlEntries) {
   if (entry.isFile() && entry.name.endsWith('.html')) {
     fs.copyFileSync(path.join(projectRoot, entry.name), path.join(outputDirectory, entry.name));
   }
 }
 
-for (const directory of ['admin', 'staff', 'css', 'images', 'js', 'data']) {
+for (const directory of requiredDirectories) {
   const source = path.join(projectRoot, directory);
-  if (fs.existsSync(source)) {
-    fs.cpSync(source, path.join(outputDirectory, directory), { recursive: true });
-  }
+  requireSource(source, `required asset directory "${directory}"`);
+  fs.cpSync(source, path.join(outputDirectory, directory), { recursive: true });
 }
 
 const configPath = path.join(outputDirectory, 'js', 'config.js');
+requireSource(configPath, 'built frontend configuration');
 const config = fs.readFileSync(configPath, 'utf8');
 const apiBase = normalizeApiBase(process.env.YOP_API_BASE_URL || '');
 const configWithApiBase = config.replace(

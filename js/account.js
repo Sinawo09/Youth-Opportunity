@@ -76,7 +76,15 @@ document.addEventListener('DOMContentLoaded', async () => {
   if (verificationToken) {
     history.replaceState(null, '', window.location.pathname);
     showAccountForm('login');
-    showAccountMessage('Email verification is no longer required. Please sign in.', false);
+    try {
+      const result = await PortalApi.request('/auth/verify-email', {
+        method: 'POST',
+        body: JSON.stringify({ token: verificationToken })
+      });
+      showAccountMessage(result.message || 'Email verified. You can now sign in.', false);
+    } catch (error) {
+      showAccountMessage(error.message, true);
+    }
   }
 
   document.getElementById('show-login').addEventListener('click', (event) => {
